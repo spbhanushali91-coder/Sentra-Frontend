@@ -1,0 +1,132 @@
+import { useState } from 'react';
+import Modal from './Modal';
+import ReportIncident, { draftKey } from './ReportIncident';
+import './student.css';
+
+const STATS = [
+  ['Pending', 'Pending', 'Waiting for admin review', ''],
+  ['In Review', 'In review', 'Being looked into', ' is-review'],
+  ['Resolved', 'Resolved', 'Outcome available to read', ' is-resolved'],
+];
+const NAV = ['Overview', 'Report incident', 'My reports', 'Track report', 'Awareness hub'];
+
+function Steps({ status }) {
+  const at = STATS.findIndex(([s]) => s === status);
+  return (
+    <div className="sd-steps" aria-label={'Status: ' + status}>
+      {STATS.map(([s, label], i) => <span key={s} className={'sd-step' + (i <= at ? ' is-on' : '')}>{label}</span>)}
+    </div>
+  );
+}
+
+export default function StudentDashboard({ user, items, onSubmit, onSignOut }) {
+  const [page, setPage] = useState(0); // index in NAV: 0 Overview, 1 Report
+  const [filter, setFilter] = useState('');
+  const [open, setOpen] = useState(null);
+  const [note, setNote] = useState('');
+
+  const mine = items.filter((i) => i.reporter === user.id).reverse(); // newest first
+  const shown = filter ? mine.filter((i) => i.status === filter) : mine.slice(0, 3);
+  const hour = new Date().getHours();
+  const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const go = (i) => {
+    if (i > 1) return setNote(NAV[i] + ' page is coming in the next step.');
+    setNote('');
+    setPage(i);
+    window.scrollTo(0, 0);
+  };
+  const signOut = () => {
+    try { sessionStorage.removeItem(draftKey(user.id)); } catch { /* ignore */ }
+    onSignOut();
+  };
+
+  return (
+    <div className="sd">
+      <nav className="sd-side" aria-label="Student">
+        <div className="sd-logo">SENTRA</div>
+        {NAV.map((n, i) => (
+          <button key={n} className="sd-link" aria-current={page === i ? 'page' : undefined} onClick={() => go(i)}>{n}</button>
+        ))}
+        <div className="sd-user">
+          <span>{user.name}</span>
+          <button className="sd-link" onClick={signOut}>Sign out</button>
+        </div>
+      </nav>
+
+      <div className="sd-main" role="main">
+        {note && <p className="sd-box" role="status">{note}</p>}
+
+        {page === 1 && <ReportIncident user={user} onSubmit={onSubmit} onDone={() => go(0)} />}
+
+        {page === 0 && (
+        <>
+        <div className="sd-top">
+          <div>
+            <h1>{greet}, {user.name.split(' ')[0]}</h1>
+            <p className="sd-muted">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          </div>
+        </div>
+        <section className="sd-hero">
+          <span className="sd-sun" />
+          <svg className="sd-waves" viewBox="0 0 1000 190" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#1d4474" d="M230 190C330 150 420 155 520 135S690 45 800 70S930 55 1000 42V190Z" />
+            <path fill="#12274a" stroke="#fff" strokeWidth="1.5" d="M390 190C500 150 590 165 690 130S830 105 890 120S970 100 1000 92V190Z" />
+          </svg>
+          <div className="sd-hero-content">
+            <h2>Speak up. Stay safe.</h2>
+            <p>Report an incident and help keep your campus community informed.</p>
+            <button className="sd-btn" onClick={() => go(1)}>Report an incident →</button>
+          </div>
+        </section>
+
+        <section className="sd-stats" aria-label="Filter reports by status">
+          {STATS.map(([s, label, hint, cls]) => (
+            <button key={s} className={'sd-box sd-stat' + cls} aria-pressed={filter === s} onClick={() => setFilter(filter === s ? '' : s)}>
+              <b>{mine.filter((i) => i.status === s).length}</b>
+              <strong>{label}</strong>
+              <span className="sd-muted">{hint}</span>
+            </button>
+          ))}
+        </section>
+
+        <section className="sd-box">
+          <h3 style={{ marginBottom: 12 }}>{filter ? filter + ' reports' : 'Recent reports'}</h3>
+          {shown.map((r) => (
+            <div className="sd-row" key={r.id}>
+              <div>
+                <strong>{r.title}</strong>
+                <p className="sd-muted">{r.id} · {r.createdAt}</p>
+              </div>
+              <Steps status={r.status} />
+              <button className="sd-btn sd-btn-outline" onClick={() => setOpen(r)} aria-label={'View ' + r.id}>View</button>
+            </div>
+          ))}
+          {!shown.length && <p className="sd-muted">No reports to show.</p>}
+        </section>
+        </>
+        )}
+      </div>
+
+      {open && (
+        <Modal title={open.title} onClose={() => setOpen(null)}>
+          <p className="sd-muted">{open.id}</p>
+          <h2 style={{ margin: '6px 40px 18px 0' }}>{open.title}</h2>
+          <Steps status={open.status} />
+          {[
+            ['Category', open.category],
+            ['Date of incident', open.time ? open.createdAt + ', ' + open.time : open.createdAt],
+            ['Location', open.location || 'Not given'],
+            ['Description', open.description],
+            ['Attachment', open.file || 'None'],
+            ['Outcome', open.outcome || 'No update yet.'],
+          ].map(([k, v]) => (
+            <div key={k} style={{ marginTop: 14 }}>
+              <p className="sd-muted">{k}</p>
+              <p>{v}</p>
+            </div>
+          ))}
+        </Modal>
+      )}
+    </div>
+  );
+}

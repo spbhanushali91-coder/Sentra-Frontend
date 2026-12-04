@@ -1,0 +1,40 @@
+/* Report incident page. Uses the colours from student.css. */
+.sd-r-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--gap); align-items: start; max-width: 1200px; }
+.sd-r-col { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+.sd .sd-r-title { border-left: 4px solid var(--tangerine); padding-left: 12px; margin-bottom: 6px; }
+.sd-r-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gap); }
+.sd-r-req { color: var(--red); }
+.sd-r-count { text-align: right; }
+.sd [aria-invalid="true"] { border-color: var(--red) !important; }
+
+/* Drag and drop */
+.sd label.sd-r-drop { display: block; margin-top: 14px; padding: 22px; text-align: center; border: 2px dashed #12274a40; border-radius: 8px; cursor: pointer; }
+.sd label.sd-r-drop.is-over { border-color: var(--tangerine); background: #f28c2814; }
+.sd label.sd-r-drop:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
+.sd .sd-r-drop input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; padding: 0; }
+.sd-r-drop span { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+.sd-r-file { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; word-break: break-all; }
+
+/* Anonymous switch */
+.sd label.sd-r-switch { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.sd .sd-r-switch input { appearance: none; flex: none; width: 48px; height: 26px; margin: 0; border-radius: 99px; background: #aab2c5; position: relative; cursor: pointer; }
+.sd .sd-r-switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--white); transition: transform .15s; }
+.sd .sd-r-switch input:checked { background: var(--navy); }
+.sd .sd-r-switch input:checked::after { transform: translateX(22px); }
+
+/* Safety check */
+.sd-r-q { border: 0; padding: 0; margin: 14px 0 0; min-width: 0; }
+.sd-r-q legend { float: left; width: 100%; font-weight: 700; padding: 0; }
+.sd-r-opts { clear: both; }
+.sd-r-q + .sd-r-q { border-top: 1px solid var(--line); padding-top: 12px; }
+.sd label.sd-r-radio { display: inline-flex; align-items: center; gap: 8px; margin: 10px 24px 0 0; font-weight: 400; }
+.sd .sd-r-radio input[type="radio"] { width: 18px; height: 18px; padding: 0; margin: 0; accent-color: var(--navy); }
+.sd-r-alert { margin-top: 14px !important; padding: 12px; border: 1.5px solid var(--red); border-radius: 8px; color: var(--red); font-weight: 700; }
+
+/* Buttons and success popup */
+.sd-r-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); max-width: 1200px; }
+.sd .sd-r-actions .sd-btn { padding: 14px; font-size: 16px; }
+.sd-r-ref { font: 800 24px ui-monospace, Menlo, monospace; margin: 16px 0 !important; word-break: break-all; }
+
+@media (max-width: 1100px) { .sd-r-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .sd-r-two, .sd-r-actions { grid-template-columns: 1fr; } }

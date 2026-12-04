@@ -1,0 +1,91 @@
+/* SENTRA student theme: navy, sand, tangerine.
+   Everything is scoped under .sd so the old pages are not affected. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+.sd {
+  --navy: #12274a; --navy-2: #1d4474; --sand: #f7efe3; --sand-2: #fbd9ae;
+  --tangerine: #f28c28; --white: #fff; --muted: #596884; --line: #12274a1f;
+  --blue: #2f6db5; --green: #2e8b62; --red: #b3261e;
+  --radius: 12px; --gap: 20px;
+  display: flex; min-height: 100vh; background: var(--sand); color: var(--navy);
+  font: 15px/1.5 Inter, system-ui, sans-serif; color-scheme: light;
+}
+.sd *, .sd *::before, .sd *::after { box-sizing: border-box; }
+.sd h1, .sd h2, .sd h3 { font-family: Inter, system-ui, sans-serif; line-height: 1.2; margin: 0; }
+.sd h1 { font-size: 28px; } .sd h2 { font-size: 20px; } .sd h3 { font-size: 18px; }
+.sd p { margin: 0; }
+.sd :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.sd-muted { color: var(--muted); font-size: 13px; }
+
+/* Sidebar */
+.sd-side { width: 232px; flex: none; background: var(--navy); color: var(--white); padding: 28px 16px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; }
+.sd-logo { font-size: 24px; font-weight: 800; letter-spacing: 2px; padding: 0 12px 24px; }
+.sd .sd-link { border: 0; background: none; color: #c9d2e3; text-align: left; padding: 11px 12px; border-radius: 8px; font: inherit; cursor: pointer; }
+.sd .sd-link:hover { background: #ffffff14; }
+.sd .sd-link[aria-current="page"] { background: var(--tangerine); color: var(--navy); font-weight: 700; }
+.sd-user { margin-top: auto; border-top: 1px solid #ffffff26; padding-top: 14px; display: flex; flex-direction: column; }
+
+/* Page */
+.sd-main { flex: 1; min-width: 0; padding: 28px 36px; display: flex; flex-direction: column; gap: var(--gap); }
+.sd-top { display: flex; justify-content: space-between; align-items: center; gap: var(--gap); }
+.sd-box { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
+
+/* Buttons */
+.sd .sd-btn { border: 1.5px solid var(--navy); border-radius: 8px; padding: 10px 20px; background: var(--navy); color: var(--white); font: 700 14px Inter, system-ui, sans-serif; cursor: pointer; }
+.sd .sd-btn-accent { background: var(--tangerine); border-color: var(--tangerine); color: var(--navy); }
+.sd .sd-btn-outline { background: transparent; color: var(--navy); }
+.sd .sd-btn:hover { filter: brightness(1.08); }
+
+/* Banner */
+.sd-hero { position: relative; overflow: hidden; background: var(--sand-2); border-radius: var(--radius); min-height: 206px; padding: 32px 30px; }
+.sd-hero h2 { font-size: 36px; margin-bottom: 8px; }
+.sd-hero .sd-btn { margin-top: 18px; }
+.sd-hero-content { position: relative; z-index: 2; max-width: 560px; }
+.sd-sun { position: absolute; right: 70px; top: 18px; width: 120px; height: 120px; border-radius: 50%; background: var(--tangerine); }
+.sd-waves { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+/* Stat cards */
+.sd-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.sd .sd-stat { text-align: left; border-top: 5px solid var(--tangerine); color: var(--navy); font: inherit; cursor: pointer; }
+.sd .sd-stat.is-review { border-top-color: var(--blue); }
+.sd .sd-stat.is-resolved { border-top-color: var(--green); }
+.sd .sd-stat[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--navy); }
+.sd-stat strong, .sd-stat span { display: block; }
+.sd-stat b { display: block; font-size: 32px; line-height: 1.2; }
+
+/* Report rows and status line */
+.sd-row { display: grid; grid-template-columns: 1fr 270px auto; gap: 24px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); }
+.sd-steps { display: flex; gap: 4px; }
+.sd-step { flex: 1; border-top: 4px solid #e3e7ef; padding-top: 6px; font-size: 12px; color: var(--muted); }
+.sd-step.is-on { border-color: var(--navy); color: var(--navy); font-weight: 700; }
+
+/* Forms */
+.sd label { display: block; font-weight: 700; font-size: 14px; margin: 14px 0 6px; }
+.sd input:not([type="checkbox"]), .sd select, .sd textarea { width: 100%; padding: 10px 12px; border: 1px solid #12274a40; border-radius: 8px; background: var(--white); color: var(--navy); font: inherit; }
+.sd textarea { min-height: 110px; resize: vertical; }
+.sd-error { color: var(--red); font-size: 13px; margin-top: 4px; }
+
+/* Modal (centred card, blurred background) */
+.sd-overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: #0a152873; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: sd-fade .2s ease; }
+.sd-modal { position: relative; width: min(560px, 100%); max-height: 90vh; overflow-y: auto; background: var(--white); border-radius: 16px; padding: 28px; box-shadow: 0 24px 60px #0a152840; animation: sd-pop .2s ease; }
+.sd .sd-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--navy); font-size: 20px; cursor: pointer; }
+.sd-overlay.is-closing { animation: sd-fade .2s ease reverse forwards; }
+.sd-overlay.is-closing .sd-modal { animation: sd-pop .2s ease reverse forwards; }
+@keyframes sd-fade { from { opacity: 0; } }
+@keyframes sd-pop { from { opacity: 0; transform: scale(.96); } }
+
+/* Tablet and mobile */
+@media (max-width: 900px) {
+  .sd { flex-direction: column; }
+  .sd-side { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 12px; }
+  .sd-logo { width: 100%; padding: 0 12px 6px; }
+  .sd-user { margin: 0 0 0 auto; border: 0; padding: 0 12px; }
+  .sd-main { padding: 20px 16px; }
+  .sd-row { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 600px) {
+  .sd-stats { grid-template-columns: 1fr; }
+  .sd-hero h2 { font-size: 28px; }
+  .sd-sun, .sd-waves { opacity: .25; }
+}
+@media (prefers-reduced-motion: reduce) { .sd * , .sd-overlay { animation: none !important; } }
