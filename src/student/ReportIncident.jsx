@@ -3,8 +3,8 @@ import { CATS } from '../api';
 import Modal from './Modal';
 import './report.css';
 
-const MAX_MB = 10;
-const TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
+const MAX_MB = 5; // same limit and formats as the server
+const TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'];
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const empty = () => ({ title: '', category: '', date: today(), time: '', location: '', description: '', anon: false, ongoing: '', safe: '' });
 export const draftKey = (userId) => 'sentra:draft:' + userId;
@@ -21,6 +21,8 @@ export default function ReportIncident({ user, onSubmit, onDone }) {
   const [saved, setSaved] = useState('');
   const [done, setDone] = useState(null);
   const [copied, setCopied] = useState('');
+  const [busy, setBusy] = useState(false); // true while the report is being sent
+  const [sendErr, setSendErr] = useState(''); // error message from the server
 
   const save = () => {
     try { sessionStorage.setItem(KEY, JSON.stringify(f)); return true; } catch { return false; }
@@ -33,14 +35,16 @@ export default function ReportIncident({ user, onSubmit, onDone }) {
 
   const pick = (chosen) => {
     if (!chosen) return;
-    const bad = !TYPES.includes(chosen.type) ? 'Only JPG, PNG or PDF files are allowed.'
+    const bad = !TYPES.includes(chosen.type) ? 'Only JPG, PNG, GIF, WebP or PDF files are allowed.'
       : chosen.size > MAX_MB * 1024 * 1024 ? `The file must be ${MAX_MB} MB or smaller.` : '';
     setEr({ ...er, file: bad });
     if (!bad) setFile(chosen);
   };
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
+    if (busy) return;
+    setSendErr('');
     const x = {};
     if (!f.category) x.category = 'Choose a category.';
     if (f.title.trim().length < 5) x.title = 'Enter a title of at least 5 characters.';
@@ -51,11 +55,20 @@ export default function ReportIncident({ user, onSubmit, onDone }) {
     setEr(x);
     const first = Object.keys(x)[0];
     if (first) return document.getElementById(first)?.focus();
-    setDone({ id: onSubmit({ ...f, file: file?.name || '' }), unsafe: f.safe === 'No' });
-    setF(empty());
-    setFile(null);
-    setSaved('');
-    setCopied('');
+    setBusy(true);
+    try {
+      // `attachment` is the real File object; the report is only cleared once the server accepted it
+      const id = await onSubmit({ ...f, file: file?.name || '', attachment: file });
+      setDone({ id, unsafe: f.safe === 'No' });
+      setF(empty());
+      setFile(null);
+      setSaved('');
+      setCopied('');
+    } catch (err) {
+      setSendErr(err.message || 'Unable to submit the report. Please try again.');
+    } finally {
+      setBusy(false);
+    }
   };
 
   const copy = async () => {
@@ -128,8 +141,8 @@ export default function ReportIncident({ user, onSubmit, onDone }) {
                 onDragLeave={() => setOver(false)}
                 onDrop={(e) => { e.preventDefault(); setOver(false); pick(e.dataTransfer.files[0]); }}>
                 Drag and drop a file here, or click to browse
-                <span>JPG, PNG or PDF, up to {MAX_MB} MB</span>
-                <input type="file" accept=".jpg,.jpeg,.png,.pdf" onChange={(e) => { pick(e.target.files[0]); e.target.value = ''; }} />
+                <span>JPG, PNG, GIF, WebP or PDF, up to {MAX_MB} MB</span>
+                <input type="file" accept=".jpg,.jpeg,.png,.gif,.webp,.pdf" onChange={(e) => { pick(e.target.files[0]); e.target.value = ''; }} />
               </label>
               {error('file')}
               {file && (
@@ -164,8 +177,9 @@ export default function ReportIncident({ user, onSubmit, onDone }) {
 
         <div className="sd-r-actions">
           <button type="button" className="sd-btn sd-btn-outline" onClick={() => setSaved(save() ? 'Draft saved in this tab. Attach the file again after a refresh.' : 'Could not save the draft.')}>Save draft</button>
-          <button type="submit" className="sd-btn sd-btn-accent">Submit report</button>
+          <button type="submit" className="sd-btn sd-btn-accent" disabled={busy}>{busy ? 'Submitting…' : 'Submit report'}</button>
         </div>
+        {sendErr && <p className="sd-error" role="alert">{sendErr}</p>}
         <p className="sd-muted" role="status">{saved}</p>
       </form>
 

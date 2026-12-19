@@ -1,0 +1,48 @@
+/* Awareness hub page. Uses the colours from student.css. */
+.sd .sd-a-title { border-left: 4px solid var(--tangerine); padding-left: 12px; }
+
+/* Header with police box on the top right */
+.sd-a-police { display: flex; align-items: center; gap: var(--gap); padding: 12px 16px; background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--tangerine); border-radius: var(--radius); }
+.sd .sd-a-police .sd-btn { flex: none; padding: 12px 24px; font-size: 16px; }
+
+/* Contacts (big area) and policies (small column) */
+.sd-a-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--gap); align-items: start; }
+
+.sd .sd-a-contacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 16px 0 12px; padding: 0; }
+.sd-a-contact { display: flex; flex-direction: column; gap: 4px; padding: 14px 12px; border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 8px; }
+.sd-a-bottom { margin-top: auto; padding-top: 8px; }
+.sd .sd-a-number { font-size: 16px; font-weight: 800; white-space: nowrap; }
+.sd-a-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.sd .sd-a-actions .sd-btn { padding: 8px 14px; }
+.sd a.sd-btn { display: inline-block; text-align: center; text-decoration: none; }
+.sd .sd-a-pending { color: var(--muted); font-size: 13px; font-style: italic; }
+
+/* Policies */
+.sd .sd-a-list { list-style: none; margin: 14px 0; padding: 0; }
+.sd-a-policy { padding: 12px 0; border-top: 1px solid var(--line); }
+.sd-a-policy strong { display: block; font-size: 14px; }
+.sd .sd-a-more { margin-top: 4px; padding: 0; border: 0; background: none; color: var(--navy); font: 700 13px Inter, system-ui, sans-serif; text-decoration: underline; text-decoration-color: var(--tangerine); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
+
+/* Safety tips: compact */
+.sd-a-tips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: 14px; }
+.sd .sd-a-tip h3 { font-size: 14px; }
+.sd .sd-a-tip ul { margin: 6px 0 0; padding-left: 16px; color: var(--muted); font-size: 13px; }
+
+/* Popups */
+.sd .sd-a-points { margin: 10px 0 14px; padding-left: 18px; }
+.sd-a-points li { margin-bottom: 6px; }
+.sd a.sd-a-confirm { display: block; margin-top: 18px; }
+
+/* Smaller screens */
+@media (max-width: 1200px) {
+  .sd-a-grid { grid-template-columns: 1fr; }
+  .sd-a-tips { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 800px) {
+  .sd .sd-a-head { flex-direction: column; align-items: stretch; }
+  .sd-a-police { justify-content: space-between; }
+  .sd .sd-a-contacts { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .sd .sd-a-contacts, .sd-a-tips { grid-template-columns: 1fr; }
+}

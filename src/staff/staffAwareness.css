@@ -1,0 +1,602 @@
+/* =====================================
+   SENTRA STAFF - AWARENESS HUB
+===================================== */
+
+.st .st-awareness {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: #12274a;
+}
+
+/* Page heading */
+
+.st-aw-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.st-aw-eyebrow {
+  display: block;
+  color: #a66a32;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 8px;
+}
+
+.st-aw-heading h1 {
+  margin: 0;
+  color: #12274a;
+  font-size: clamp(28px, 3vw, 38px);
+  letter-spacing: -1.4px;
+  font-weight: 800;
+}
+
+.st-aw-heading p {
+  margin: 7px 0 0;
+  color: #596884;
+  font-size: 14px;
+}
+
+/* Hero */
+
+.st-aw-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 285px;
+  overflow: hidden;
+  padding: 38px 46px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 78% 45%, rgba(251, 217, 174, 0.85), transparent 38%),
+    linear-gradient(115deg, #fffaf3 0%, #f7efe3 52%, #e8eaf0 100%);
+  box-shadow: 0 12px 35px rgba(18, 39, 74, 0.07);
+}
+
+.st-aw-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 570px;
+}
+
+.st-aw-hero-label {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #596884;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.st-aw-hero h2 {
+  margin: 0;
+  color: #12274a;
+  font-size: clamp(32px, 4vw, 49px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  font-weight: 800;
+}
+
+.st-aw-hero h2 span {
+  color: #e98227;
+}
+
+.st-aw-hero-content > p {
+  max-width: 430px;
+  margin: 15px 0 22px;
+  color: #596884;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.st-aw-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 11px 18px;
+  border-radius: 30px;
+  background: #12274a;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.st-aw-hero-link:hover {
+  background: #1d4474;
+  transform: translateY(-2px);
+}
+
+/* Abstract hero artwork - no icon image required */
+
+.st-aw-hero-art {
+  position: absolute;
+  top: 0;
+  right: 2%;
+  width: 42%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.st-aw-orbit {
+  position: absolute;
+  width: 330px;
+  height: 150px;
+  border: 2px solid rgba(242, 140, 40, 0.38);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+
+.st-aw-orbit-one {
+  width: 390px;
+  height: 175px;
+}
+
+.st-aw-orbit-two {
+  width: 300px;
+  height: 220px;
+  border-color: rgba(29, 68, 116, 0.18);
+  transform: rotate(48deg);
+}
+
+.st-aw-shield {
+  position: relative;
+  z-index: 1;
+  width: 135px;
+  height: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #1d4474, #12274a);
+  clip-path: polygon(50% 0, 94% 17%, 88% 68%, 50% 100%, 12% 68%, 6% 17%);
+  filter: drop-shadow(0 12px 15px rgba(18, 39, 74, 0.2));
+}
+
+.st-aw-shield span {
+  color: #fbd9ae;
+  font-family: Georgia, serif;
+  font-size: 58px;
+  font-weight: 700;
+}
+
+.st-aw-art-caption {
+  position: absolute;
+  right: 0;
+  bottom: 25px;
+  color: rgba(18, 39, 74, 0.48);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  line-height: 1.7;
+  text-align: right;
+}
+
+/* Emergency strip */
+
+.st-aw-emergency {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px 22px;
+  border: 1px solid rgba(242, 140, 40, 0.5);
+  border-radius: 15px;
+  background: linear-gradient(100deg, #fff2e2, #fffaf4);
+}
+
+.st-aw-emergency-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #a66a32;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.st-aw-emergency-copy strong {
+  color: #12274a;
+  font-size: 15px;
+}
+
+.st-aw-emergency-number {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 28px;
+  border-left: 1px solid #e9a15d;
+  border-right: 1px solid #e9a15d;
+}
+
+.st-aw-emergency-number span {
+  color: #12274a;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.st-aw-emergency-number small {
+  max-width: 150px;
+  color: #596884;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.st-aw-emergency-button {
+  padding: 11px 17px;
+  border: 1px solid #12274a;
+  border-radius: 30px;
+  color: #12274a;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.st-aw-emergency-button:hover {
+  background: #12274a;
+  color: #fff;
+}
+
+/* Main grid */
+
+.st-aw-main-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.st-aw-panel {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid rgba(89, 104, 132, 0.19);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 5px 20px rgba(18, 39, 74, 0.035);
+}
+
+.st-aw-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.st-aw-section-heading h2 {
+  margin: 0;
+  color: #12274a;
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+
+.st-aw-section-heading p {
+  margin: 5px 0 0;
+  color: #596884;
+  font-size: 12px;
+}
+
+.st-aw-section-heading .st-aw-eyebrow {
+  margin-bottom: 6px;
+}
+
+.st-aw-count {
+  flex: none;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #f7efe3;
+  color: #596884;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Support contacts */
+
+.st-aw-contact-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.st-aw-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 2px;
+  border-top: 1px solid rgba(89, 104, 132, 0.15);
+}
+
+.st-aw-contact-info h3 {
+  margin: 0;
+  color: #12274a;
+  font-size: 13px;
+}
+
+.st-aw-contact-info p {
+  margin: 4px 0;
+  color: #596884;
+  font-size: 11px;
+}
+
+.st-aw-contact-info strong {
+  display: block;
+  margin-top: 7px;
+  color: #1d4474;
+  font-size: 12px;
+}
+
+.st-aw-pending {
+  display: inline-block;
+  margin-top: 6px;
+  color: #8b795f;
+  font-size: 11px;
+  font-style: italic;
+}
+
+.st-aw-contact-actions {
+  display: flex;
+  flex: none;
+  gap: 7px;
+}
+
+.st-aw-contact-actions a,
+.st-aw-contact-actions button {
+  padding: 7px 13px;
+  border: 1px solid rgba(18, 39, 74, 0.3);
+  border-radius: 20px;
+  background: transparent;
+  color: #12274a;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.st-aw-contact-actions a:hover,
+.st-aw-contact-actions button:hover {
+  background: #12274a;
+  color: #fff;
+}
+
+.st-aw-feedback {
+  min-height: 15px;
+  margin: 8px 0 0;
+  color: #2e8b62;
+  font-size: 11px;
+}
+
+/* Resources */
+
+.st-aw-resource-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.st-aw-resource {
+  display: flex;
+  flex-direction: column;
+  min-height: 175px;
+  padding: 15px 13px;
+  border: 1px solid rgba(89, 104, 132, 0.17);
+  border-radius: 12px;
+  background: linear-gradient(150deg, #fff, #faf5ee);
+}
+
+.st-aw-resource > span {
+  color: #a66a32;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.st-aw-resource h3 {
+  margin: 16px 0 7px;
+  color: #12274a;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.st-aw-resource p {
+  margin: 0 0 14px;
+  color: #596884;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.st-aw-resource a {
+  margin-top: auto;
+  color: #c66d20;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Campus policies */
+
+.st-aw-policy {
+  border-top: 1px solid rgba(89, 104, 132, 0.17);
+}
+
+.st-aw-policy > button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 3px;
+  border: 0;
+  background: transparent;
+  color: #12274a;
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.st-aw-policy-arrow {
+  color: #c66d20;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.st-aw-policy-content {
+  padding: 0 5px 15px;
+  color: #596884;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.st-aw-policy-content p {
+  margin: 0 0 8px;
+}
+
+.st-aw-policy-content ul {
+  margin: 7px 0;
+  padding-left: 18px;
+}
+
+.st-aw-policy-content li {
+  margin-bottom: 5px;
+}
+
+.st-aw-policy-note {
+  font-size: 10px;
+  font-style: italic;
+}
+
+/* Safety tips */
+
+.st-aw-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.st-aw-tip {
+  padding: 15px;
+  border-radius: 12px;
+  background: #faf5ee;
+  border: 1px solid rgba(89, 104, 132, 0.13);
+}
+
+.st-aw-tip > span {
+  color: #c66d20;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.st-aw-tip h3 {
+  margin: 8px 0;
+  color: #12274a;
+  font-size: 13px;
+}
+
+.st-aw-tip ul {
+  margin: 0;
+  padding-left: 17px;
+  color: #596884;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.st-aw-closing {
+  margin-top: 15px;
+  padding: 15px 17px;
+  border-left: 3px solid #f28c28;
+  background: linear-gradient(90deg, #f7efe3, transparent);
+}
+
+.st-aw-closing span {
+  color: #a66a32;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.st-aw-closing p {
+  margin: 6px 0 0;
+  color: #12274a;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+  .st-aw-hero-art {
+    right: -5%;
+    opacity: 0.65;
+  }
+
+  .st-aw-resource-list {
+    grid-template-columns: 1fr;
+  }
+
+  .st-aw-resource {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .st-aw-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .st-aw-hero {
+    min-height: 310px;
+    padding: 28px 24px;
+  }
+
+  .st-aw-hero-art {
+    right: -20%;
+    opacity: 0.22;
+  }
+
+  .st-aw-hero-content {
+    max-width: 100%;
+  }
+
+  .st-aw-emergency {
+    flex-wrap: wrap;
+  }
+
+  .st-aw-emergency-number {
+    padding: 0 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .st-aw-panel {
+    padding: 16px;
+  }
+
+  .st-aw-contact {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .st-aw-emergency-number {
+    border: 0;
+    padding: 0;
+  }
+
+  .st-aw-tips-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .st-aw-hero h2 {
+    font-size: 34px;
+  }
+}

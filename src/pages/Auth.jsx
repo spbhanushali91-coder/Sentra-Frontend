@@ -9,11 +9,13 @@ export default function Auth({ role, onBack, onAuth }) {
   const [f, setF] = useState({ name: '', email: '', password: '', confirm: '' });
   const [er, setEr] = useState({});
   const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState(false); // true while the request is in flight
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const up = mode === 'up';
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
+    if (busy) return;
     const x = {};
     if (up && f.name.trim().length < 2) x.name = 'Enter your full name.';
     if (!/^\S+@\S+\.\S+$/.test(f.email)) x.email = 'Enter a valid email address.';
@@ -22,16 +24,25 @@ export default function Auth({ role, onBack, onAuth }) {
     if (up && f.confirm !== f.password) x.confirm = 'Passwords do not match.';
     setEr(x);
     if (Object.keys(x).length) return;
-    if (up) {
-      const r = signUp({ ...f, role });
-      if (r.error) return setEr({ email: r.error });
-      setMode('in');
-      setF({ ...f, password: '', confirm: '' });
-      setMsg('Account created. Sign in to continue.');
-    } else {
-      const r = signIn({ ...f, role });
-      if (r.error) return setEr({ form: r.error });
-      onAuth(r.user);
+
+    setBusy(true);
+    try {
+      if (up) {
+        const r = await signUp({ ...f, role });
+        if (r.error) {
+          // "already exists" belongs under the email box; anything else (network, rate limit...) goes in the form message
+          return setEr(/already exists/i.test(r.error) ? { email: r.error } : { form: r.error });
+        }
+        setMode('in');
+        setF({ ...f, password: '', confirm: '' });
+        setMsg('Account created. Sign in to continue.');
+      } else {
+        const r = await signIn({ ...f, role });
+        if (r.error) return setEr({ form: r.error });
+        onAuth(r.user);
+      }
+    } finally {
+      setBusy(false);
     }
   };
   const Field = (k, label, type = 'text', auto) => (
@@ -60,9 +71,8 @@ export default function Auth({ role, onBack, onAuth }) {
           {Field('password', 'Password', 'password', up ? 'new-password' : 'current-password')}
           {up && Field('confirm', 'Confirm password', 'password', 'new-password')}
           {er.form && <p className="err" role="alert">{er.form}</p>}
-          <p><button className="btn" type="submit">{up ? 'Create account' : 'Sign in'}</button></p>
+          <p><button className="btn" type="submit" disabled={busy}>{busy ? 'Please wait…' : up ? 'Create account' : 'Sign in'}</button></p>
         </form>
-        {!up && <p className="mu">Demo: {role}@campus.edu / demo1234</p>}
         {!canSignUp && <p className="mu">Administrator accounts are issued by your institution.</p>}
       </div>
     </main>

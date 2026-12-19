@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import Modal from './Modal';
 import ReportIncident, { draftKey } from './ReportIncident';
+import MyReports from './MyReportss';
+import TrackReport from './TrackReport';
+import AwarenessHub from './AwarenessHub';
 import './student.css';
 
 const STATS = [
@@ -20,18 +23,15 @@ function Steps({ status }) {
 }
 
 export default function StudentDashboard({ user, items, onSubmit, onSignOut }) {
-  const [page, setPage] = useState(0); // index in NAV: 0 Overview, 1 Report
+  const [page, setPage] = useState(0); // index in NAV
   const [filter, setFilter] = useState('');
   const [open, setOpen] = useState(null);
-  const [note, setNote] = useState('');
 
   const mine = items.filter((i) => i.reporter === user.id).reverse(); // newest first
   const shown = filter ? mine.filter((i) => i.status === filter) : mine.slice(0, 3);
   const hour = new Date().getHours();
   const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   const go = (i) => {
-    if (i > 1) return setNote(NAV[i] + ' page is coming in the next step.');
-    setNote('');
     setPage(i);
     window.scrollTo(0, 0);
   };
@@ -54,9 +54,13 @@ export default function StudentDashboard({ user, items, onSubmit, onSignOut }) {
       </nav>
 
       <div className="sd-main" role="main">
-        {note && <p className="sd-box" role="status">{note}</p>}
-
         {page === 1 && <ReportIncident user={user} onSubmit={onSubmit} onDone={() => go(0)} />}
+
+        {page === 2 && <MyReports mine={mine} onView={setOpen} onReport={() => go(1)} />}
+
+        {page === 3 && <TrackReport items={items} mine={mine} />}
+
+        {page === 4 && <AwarenessHub />}
 
         {page === 0 && (
         <>

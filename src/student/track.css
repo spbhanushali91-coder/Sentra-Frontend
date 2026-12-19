@@ -1,0 +1,36 @@
+/* Track report page. Uses the colours from student.css. */
+.sd-t-hero { position: relative; overflow: hidden; background: var(--sand-2); border-radius: var(--radius); padding: 30px 30px 54px; }
+.sd-t-hero h1 { font-size: 34px; }
+.sd-t-content { position: relative; z-index: 2; max-width: 620px; }
+.sd .sd-t-hero label { margin-top: 18px; }
+.sd-t-find { display: flex; gap: 12px; }
+.sd .sd-t-find input { flex: 1; min-width: 0; }
+.sd-t-sun { position: absolute; right: 70px; top: 26px; width: 100px; height: 100px; border-radius: 50%; background: var(--tangerine); }
+.sd-t-wave { position: absolute; left: 0; bottom: 0; width: 100%; height: 70%; z-index: 1; pointer-events: none; }
+
+.sd-t-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--gap); align-items: start; }
+.sd-t-side { display: flex; flex-direction: column; gap: var(--gap); }
+
+/* Result card */
+.sd-t-result { border-top: 5px solid var(--tangerine); }
+.sd-t-result.is-review { border-top-color: var(--blue); }
+.sd-t-result.is-resolved { border-top-color: var(--green); }
+.sd-t-result h2 { margin: 4px 0 20px; }
+.sd-t-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin: 22px 0; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sd-t-outcome { background: var(--sand); border-radius: 8px; padding: 14px 16px; }
+.sd-t-empty { text-align: center; padding: 48px 24px; }
+
+/* Side cards */
+.sd .sd-t-recent { display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); background: none; color: var(--navy); font: inherit; padding: 10px 4px; cursor: pointer; }
+.sd .sd-t-recent:hover { background: var(--sand); }
+.sd-t-recent strong, .sd-t-recent span { display: block; }
+.sd-t-key { border-left: 4px solid var(--tangerine); padding-left: 12px; margin-top: 14px; }
+.sd-t-key.is-review { border-left-color: var(--blue); }
+.sd-t-key.is-resolved { border-left-color: var(--green); }
+
+@media (max-width: 1100px) { .sd-t-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .sd-t-find { flex-direction: column; }
+  .sd-t-info { grid-template-columns: 1fr; }
+  .sd-t-sun { opacity: .3; }
+}
