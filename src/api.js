@@ -187,3 +187,17 @@ export async function acceptAlert(id) {
   const r = await request('/api/notifications/' + encodeURIComponent(id) + '/ack', { method: 'POST' });
   return r.ok ? { ok: true, already: /already/i.test(r.data.message || ''), ref: r.data.ref } : fail(r, 'Could not accept the alert.');
 }
+
+
+// GET /api/notifications/mine -> the latest 50 alerts (read and unread) + how many are unread. Used by the student bell.
+// Each alert: { id, type, ref, title, category, message, status, createdAt, ackAt } (ackAt = null means unread).
+export async function loadMyAlerts() {
+  const r = await request('/api/notifications/mine');
+  return r.ok ? { alerts: r.data.alerts, pending: r.data.pending } : fail(r, 'Could not load your notifications.');
+}
+// Mark ONE alert as read: use acceptAlert(id) above (same route, a student's "read" is the server's "ackAt").
+// POST /api/notifications/read-all -> marks all of my unread student alerts as read.
+export async function markAllAlertsRead() {
+  const r = await request('/api/notifications/read-all', { method: 'POST' });
+  return r.ok ? { ok: true, marked: r.data.marked || 0 } : fail(r, 'Could not mark your notifications as read.');
+}

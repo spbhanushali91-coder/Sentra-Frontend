@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Modal from './Modal';
 import ReportIncident, { draftKey } from './ReportIncident';
 import MyReports from './MyReportss';
 import TrackReport from './TrackReport';
 import AwarenessHub from './AwarenessHub';
+import NotificationBell from './NotificationBell';
+import useStudentAlerts from './useStudentAlerts';
 import './student.css';
 
 const STATS = [
@@ -22,10 +24,27 @@ function Steps({ status }) {
   );
 }
 
-export default function StudentDashboard({ user, items, onSubmit, onSignOut }) {
+// onRefresh (optional): reloads the report list. Called when a status alert arrives, so counts and lists update by themselves.
+export default function StudentDashboard({ user, items, onSubmit, onSignOut, onRefresh }) {
   const [page, setPage] = useState(0); // index in NAV
   const [filter, setFilter] = useState('');
   const [open, setOpen] = useState(null);
+  const [jump, setJump] = useState(null); // a report ID the Track page should open (set when a notification is clicked)
+  const [toast, setToast] = useState(null); // the live alert on screen right now
+  const toastTimer = useRef(0);
+
+  // A status alert arrived live: refresh the reports and show a toast for a few seconds.
+  // "Report received" alerts only add to the bell badge: the student has just seen the submit confirmation.
+  const al = useStudentAlerts({
+    onLive: (a) => {
+      if (a.type !== 'report_status') return;
+      if (onRefresh) onRefresh();
+      setToast(a);
+      clearTimeout(toastTimer.current);
+      toastTimer.current = setTimeout(() => setToast(null), 6000);
+    },
+  });
+  useEffect(() => () => clearTimeout(toastTimer.current), []);
 
   const mine = items.filter((i) => i.reporter === user.id).reverse(); // newest first
   const shown = filter ? mine.filter((i) => i.status === filter) : mine.slice(0, 3);
@@ -34,6 +53,16 @@ export default function StudentDashboard({ user, items, onSubmit, onSignOut }) {
   const go = (i) => {
     setPage(i);
     window.scrollTo(0, 0);
+  };
+  const openReport = (ref) => { // a notification was clicked: go to Track report and search that ID
+    setJump(ref);
+    go(3);
+  };
+  const viewToast = () => {
+    clearTimeout(toastTimer.current);
+    al.markRead(toast.id);
+    openReport(toast.ref);
+    setToast(null);
   };
   const signOut = () => {
     try { sessionStorage.removeItem(draftKey(user.id)); } catch { /* ignore */ }
@@ -47,6 +76,17 @@ export default function StudentDashboard({ user, items, onSubmit, onSignOut }) {
         {NAV.map((n, i) => (
           <button key={n} className="sd-link" aria-current={page === i ? 'page' : undefined} onClick={() => go(i)}>{n}</button>
         ))}
+        <NotificationBell
+          alerts={al.alerts}
+          unread={al.unread}
+          loading={al.loading}
+          error={al.error}
+          live={al.live}
+          onRead={al.markRead}
+          onReadAll={al.markAllRead}
+          onOpenReport={openReport}
+          onRetry={al.reload}
+        />
         <div className="sd-user">
           <span>{user.name}</span>
           <button className="sd-link" onClick={signOut}>Sign out</button>
@@ -58,7 +98,7 @@ export default function StudentDashboard({ user, items, onSubmit, onSignOut }) {
 
         {page === 2 && <MyReports mine={mine} onView={setOpen} onReport={() => go(1)} />}
 
-        {page === 3 && <TrackReport items={items} mine={mine} />}
+        {page === 3 && <TrackReport items={items} mine={mine} jump={jump} onJumpDone={() => setJump(null)} />}
 
         {page === 4 && <AwarenessHub />}
 
@@ -131,6 +171,15 @@ export default function StudentDashboard({ user, items, onSubmit, onSignOut }) {
           ))}
         </Modal>
       )}
+
+      <div role="status" aria-live="polite">
+        {toast && (
+          <div className="sd-toast">
+            <span>{toast.message}</span>
+            <button type="button" className="sd-toast-btn" onClick={viewToast}>View</button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

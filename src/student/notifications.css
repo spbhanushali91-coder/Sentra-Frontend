@@ -1,0 +1,47 @@
+/* Student notifications: the sidebar bell, its panel and the live toast. Uses the colours from student.css. */
+/* The sidebar is sticky, which makes it its own layer. Without a z-index the hero banners on Overview and Track report
+   (they have layers with z-index 1 and 2) are painted OVER it, and the panel opens behind them. */
+.sd-side { z-index: 30; }
+/* Bell button in the sidebar */
+.sd-bell { position: relative; }
+.sd .sd-bell-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sd-badge { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--tangerine); color: var(--navy); font-size: 12px; font-weight: 800; display: inline-grid; place-items: center; }
+
+/* Panel: opens beside the sidebar on desktop, full width under the top bar on small screens */
+.sd-n-panel { position: fixed; left: 248px; top: 16px; z-index: 40; width: 380px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; background: var(--white); color: var(--navy); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px #0a152840; animation: sd-pop .18s ease; }
+.sd-n-panel:focus { outline: none; }
+.sd-n-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px 12px; border-bottom: 1px solid var(--line); }
+.sd .sd-n-readall, .sd .sd-n-retry { border: 0; background: none; padding: 6px 8px; border-radius: 6px; color: var(--blue); font: 600 13px Inter, system-ui, sans-serif; cursor: pointer; }
+.sd .sd-n-readall:hover:not(:disabled), .sd .sd-n-retry:hover { background: #2f6db514; }
+.sd .sd-n-readall:disabled { color: var(--muted); opacity: .6; cursor: default; }
+.sd-n-note { padding: 8px 18px 0; margin: 0; }
+.sd-n-empty { padding: 28px 18px; display: flex; flex-direction: column; gap: 4px; text-align: center; }
+
+.sd-n-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; }
+.sd .sd-n-item { width: 100%; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 12px; align-items: start; text-align: left; padding: 12px; border: 0; border-radius: 10px; background: none; color: var(--navy); font: inherit; cursor: pointer; }
+.sd .sd-n-item:hover { background: var(--sand); }
+.sd .sd-n-item.is-unread { background: #f28c2812; }
+.sd .sd-n-item.is-unread:hover { background: #f28c2822; }
+.sd-n-dot { width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: #c3cad8; }
+.sd-n-item.is-unread .sd-n-dot { box-shadow: 0 0 0 3px #f28c2833; }
+.sd-n-item.is-received .sd-n-dot { background: var(--navy-2); }
+.sd-n-item.is-pending .sd-n-dot { background: var(--tangerine); }
+.sd-n-item.is-review .sd-n-dot { background: var(--blue); }
+.sd-n-item.is-resolved .sd-n-dot { background: var(--green); }
+.sd-n-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sd-n-msg { font-weight: 400; overflow-wrap: anywhere; }
+.sd-n-item.is-unread .sd-n-msg { font-weight: 700; }
+.sd-n-body .sd-muted { overflow-wrap: anywhere; }
+.sd-n-ref { white-space: nowrap; }
+.sd-n-time { white-space: nowrap; padding-top: 2px; }
+.sd-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Live toast: bottom centre, navy. Shown by the dashboard when an alert arrives. */
+.sd-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 14px; width: max-content; max-width: min(92vw, 480px); padding: 12px 18px; border-radius: 10px; background: var(--navy); color: var(--white); box-shadow: 0 12px 32px #0a152850; animation: sd-toast-in .2s ease; }
+@keyframes sd-toast-in { from { opacity: 0; transform: translate(-50%, 10px); } }.sd .sd-toast-btn { flex: none; border: 1.5px solid #ffffff66; border-radius: 8px; background: none; color: var(--white); padding: 6px 12px; font: 700 13px Inter, system-ui, sans-serif; cursor: pointer; }
+.sd .sd-toast-btn:hover { background: #ffffff1f; }
+
+@media (max-width: 900px) {
+  .sd .sd-bell-btn { width: auto; }
+  .sd-n-panel { left: 12px; right: 12px; top: 72px; width: auto; max-height: calc(100vh - 88px); }
+}

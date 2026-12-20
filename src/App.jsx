@@ -188,7 +188,7 @@ export default function App() {
           user={user}
           items={items}
           onSubmit={submit}
-          onSignOut={logout}
+          onRefresh={refresh}
         />
         {toastEl}
       </>

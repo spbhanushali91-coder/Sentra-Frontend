@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { trackIncident } from '../api';
 import './track.css';
 
@@ -10,7 +10,7 @@ const STEPS = [
 
 // mine: this student's reports, newest first (for the "recent" list). The search itself asks the server,
 // which only ever returns the signed-in student's OWN report.
-export default function TrackReport({ mine }) {
+export default function TrackReport({ mine, jump, onJumpDone   }) {
   const [query, setQuery] = useState('');
   const [searched, setSearched] = useState('');
   const [error, setError] = useState('');
@@ -38,7 +38,11 @@ export default function TrackReport({ mine }) {
     if (r.incident) setReport(r.incident);
     else setError(r.notFound ? '' : r.error); // not found -> the usual "No report found" text below
   };
-
+  useEffect(() => {
+    if (!jump) return;
+    track(jump);
+    if (onJumpDone) onJumpDone();
+  }, [jump]);
   return (
     <>
       <section className="sd-t-hero">
