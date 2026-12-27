@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
 import { CATS } from '../api';
 import Modal from './Modal';
+import UrgentHelp from './UrgentHelp';
 import './report.css';
 
 const MAX_MB = 5; // same limit and formats as the server
 const TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'];
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const empty = () => ({ title: '', category: '', date: today(), time: '', location: '', description: '', anon: false, ongoing: '', safe: '' });
+// Which urgent help to show: Safe = No wins, then Still happening = Yes, otherwise none.
+const levelOf = (x) => (x.safe === 'No' ? 'unsafe' : x.ongoing === 'Yes' ? 'ongoing' : '');
 export const draftKey = (userId) => 'sentra:draft:' + userId;
 const Req = () => <span className="sd-r-req" aria-hidden="true"> *</span>;
 
@@ -59,7 +62,7 @@ export default function ReportIncident({ user, onSubmit, onDone }) {
     try {
       // `attachment` is the real File object; the report is only cleared once the server accepted it
       const id = await onSubmit({ ...f, file: file?.name || '', attachment: file });
-      setDone({ id, unsafe: f.safe === 'No' });
+      setDone({ id, level: levelOf(f) });
       setF(empty());
       setFile(null);
       setSaved('');
@@ -168,9 +171,7 @@ export default function ReportIncident({ user, onSubmit, onDone }) {
               <h3 className="sd-r-title">Safety check</h3>
               {question('ongoing', 'Is the incident still happening?')}
               {question('safe', 'Are you safe right now?')}
-              {f.safe === 'No' && (
-                <p className="sd-r-alert" role="alert">Do not wait for this form. Call 112 or contact campus security now.</p>
-              )}
+              <UrgentHelp level={levelOf(f)} announce />
             </section>
           </div>
         </div>
@@ -190,7 +191,7 @@ export default function ReportIncident({ user, onSubmit, onDone }) {
           <p className="sd-r-ref">{done.id}</p>
           <button type="button" className="sd-btn" onClick={copy}>Copy reference ID</button>
           <p className="sd-muted" role="status">{copied}</p>
-          {done.unsafe && <p className="sd-r-alert">This form does not send an emergency alert. Call 112 now.</p>}
+          <UrgentHelp level={done.level} size="sm" />
         </Modal>
       )}
     </>

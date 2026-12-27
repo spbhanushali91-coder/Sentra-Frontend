@@ -1,0 +1,2412 @@
+
+/* Administrator screens (sidebar layout, Overview, Reports, Users, Audit log).
+   Colours and base classes come from student.css. */
+
+.sd-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.sd .sd-small {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+.sd-modal--wide {
+  width: min(760px, 100%);
+}
+
+.sd-role {
+  padding: 0 12px 16px;
+  margin-top: -18px;
+  font-size: 12px;
+  color: #c9d2e3;
+}
+
+.sd-new {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--tangerine);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sd-dot {
+  margin-left: 8px;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--tangerine);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-block;
+  text-align: center;
+}
+
+/* Overview */
+
+.sd-stats-5 {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.sd .sd-stat.is-alert {
+  border-top-color: var(--red);
+}
+
+.sd .sd-stat.is-alert b {
+  color: var(--red);
+}
+
+.sd-ad-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--gap);
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .sd-ad-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sd-chart {
+  margin: 8px 0 0;
+}
+
+.sd-chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sd-chart-grid {
+  stroke: #12274a1f;
+}
+
+.sd-chart-txt {
+  fill: #596884;
+  font-size: 11px;
+}
+
+.sd-chart-val {
+  fill: #12274a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sd-chart-total {
+  fill: #1d4474;
+}
+
+.sd-chart-res {
+  fill: #2e8b62;
+}
+
+.sd-chart figcaption {
+  margin-top: 6px;
+}
+
+.sd-key {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin: 0 4px 0 12px;
+  vertical-align: -1px;
+}
+
+.sd-key.k-total {
+  background: #1d4474;
+}
+
+.sd-key.k-res {
+  background: #2e8b62;
+}
+
+.sd-bar-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 28px;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.sd-bar-track {
+  height: 10px;
+  background: #e3e7ef;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.sd-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--tangerine);
+}
+
+.sd-row-2 {
+  grid-template-columns: 1fr auto auto;
+}
+
+.sd-sla {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #eef1f6;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sd-sla.is-late {
+  background: #fbe3e1;
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+
+/* Reports, Users, Audit log */
+
+.sd-ad-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0 var(--gap);
+}
+
+.sd-ad-export {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sd-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px var(--gap);
+  border: 2px solid var(--navy);
+}
+
+.sd-bulk > div {
+  min-width: 170px;
+}
+
+.sd-bulk-wide {
+  flex: 1 1 280px;
+}
+
+.sd-pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.sd-m-badge.is-blocked {
+  background: #fbe3e1;
+  color: var(--red);
+}
+
+.sd-m-table tr.is-sel {
+  background: #fff4e5;
+}
+
+.sd-m-table td.sd-wrap {
+  max-width: none;
+  width: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.sd-m-table input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--navy);
+}
+
+/* SOS popup */
+
+.sos-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #0a152866;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.sos-card {
+  width: min(420px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--white);
+  color: var(--navy);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px #0a152855;
+}
+
+.sos-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 22px;
+  background: var(--red);
+  color: var(--white);
+}
+
+.sos-badge {
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: var(--white);
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  animation: sos-pulse 1.2s ease-in-out infinite;
+}
+
+.sos-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px;
+}
+
+.sos-name {
+  font-size: 24px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.sos-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--sand);
+  overflow-wrap: anywhere;
+}
+
+.sos-row a {
+  flex: none;
+  color: var(--navy-2);
+  font-weight: 700;
+}
+
+.sos-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.sos-actions .sd-btn {
+  flex: 1 1 130px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.sd .sd-btn.sos-call {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+  text-decoration: none;
+}
+
+.sd .sos-card .sd-btn:disabled,
+.sd .sos-panel .sd-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.sd .sos-link {
+  align-self: flex-start;
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: var(--navy-2);
+  font: 700 13px Inter, system-ui, sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sd .sos-row .sos-link {
+  align-self: center;
+}
+
+@keyframes sos-pulse {
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+/* SOS action panel */
+
+.sos-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  width: min(400px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  color: var(--navy);
+  border-left: 1px solid var(--line);
+  box-shadow: -12px 0 40px #0a152833;
+  animation: sos-slide .2s ease;
+}
+
+.sos-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--navy);
+  color: var(--white);
+  border-top: 4px solid var(--red);
+}
+
+.sos-panel-head h2 {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.sos-panel-head p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #c9d2e3;
+}
+
+.sd .sos-panel-head .sd-btn {
+  flex: none;
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--navy);
+}
+
+.sos-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px 20px 24px;
+}
+
+.sos-panel-body section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.sos-panel-body h3 {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+  color: var(--muted);
+}
+
+.sd .sos-panel-body label {
+  margin: 4px 0 0;
+}
+
+.sd .sos-panel-body textarea {
+  min-height: 78px;
+  font-size: 14px;
+}
+
+.sos-status {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff4e5;
+  border-left: 4px solid var(--tangerine);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+
+.sos-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sos-timeline li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  font-size: 13px;
+}
+
+.sos-timeline time {
+  color: var(--muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+  white-space: nowrap;
+}
+
+.sos-timeline span {
+  overflow-wrap: anywhere;
+}
+
+.sos-timeline em {
+  display: block;
+  margin-top: 3px;
+  padding-left: 8px;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.sos-confirm {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff4e5;
+  border: 1px solid var(--tangerine);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sos-confirm.is-safe {
+  background: #e6f4ed;
+  border-color: var(--green);
+  color: #19593c;
+}
+
+.sos-strips {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(360px, calc(100vw - 32px));
+}
+
+.sos-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: var(--white);
+  border-left: 5px solid var(--red);
+  box-shadow: 0 12px 30px #0a152840;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.sos-strip span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sos-strip.is-safe {
+  border-left-color: var(--green);
+}
+
+.sd .sos-strip .sd-btn {
+  flex: none;
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--navy);
+}
+
+@keyframes sos-slide {
+  from {
+    transform: translateX(24px);
+    opacity: .85;
+  }
+}
+
+/* --------------------------------------------------
+   SENTRA ADMIN WELCOME — LIGHT MODE MINIMAL
+-------------------------------------------------- */
+
+.sd-welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: rgba(15, 23, 42, 0.34);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.sd-welcome-card {
+  width: min(660px, 100%);
+  padding: 44px 42px 34px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #0f172a;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.14);
+  text-align: center;
+  animation: sd-welcome-enter 0.24s ease both;
+}
+
+.sd-welcome-card h1 {
+  margin: 0 0 3px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: #0f172a;
+}
+
+.sd-welcome-subtitle {
+  margin: 30px 0 30px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #64748b;
+}
+
+.sd-welcome-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 6px 20px;
+  text-align: left;
+}
+
+.sd-welcome-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 0;
+  border-bottom: 1px solid #e9eef5;
+}
+
+.sd-welcome-row:last-child {
+  border-bottom: 0;
+}
+
+.sd-welcome-row-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.sd-row-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: #16a34a;
+}
+
+.sd-row-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sd-row-label {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1e293b;
+}
+
+.sd-row-state {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sd-row-state.is-pending {
+  background: #eef2f6;
+  color: #475569;
+}
+
+.sd-row-state.is-ready,
+.sd-row-state.is-live {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.sd-row-state.is-blocked {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.sd-welcome-hint {
+  margin: 24px 0 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #64748b;
+}
+
+.sd-welcome-alert {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 12.5px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.sd .sd-welcome-primary {
+  width: 100%;
+  margin-top: 24px;
+  padding: 15px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #16a34a;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.sd .sd-welcome-primary:hover:not(:disabled) {
+  background: #15803d;
+  transform: translateY(-1px);
+}
+
+.sd .sd-welcome-primary:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+@keyframes sd-welcome-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .sos-strips {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .sd-welcome-overlay {
+    padding: 14px;
+  }
+
+  .sd-welcome-card {
+    padding: 32px 22px 26px;
+    border-radius: 18px;
+  }
+
+  .sd-welcome-row {
+    padding: 15px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sos-badge,
+  .sos-panel,
+  .sd-welcome-card {
+    animation: none;
+  }
+
+  .sd .sd-welcome-primary {
+    transition: none;
+  }
+}
+
+
+
+/* Welcome screen: neutral state before permissions are enabled */
+.sd-row-state.is-not-enabled {
+  background: #eef2f6;
+  color: #475569;
+}
+
+/* Continue without audio link */
+.sd .sd-welcome-skip {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: #1d4474;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sd .sd-welcome-skip:hover:not(:disabled) {
+  color: #12274a;
+}
+
+.sd .sd-welcome-skip:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+
+/* =========================================
+   SENTRA — FLOATING EMERGENCY CONTROL
+========================================= */
+
+.sd-emergency-float {
+  position: fixed;
+  top: 22px;
+  right: 28px;
+  z-index: 70;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 11px 16px;
+  border: 1px solid #b3261e;
+  border-radius: 12px;
+
+  background: #b3261e;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .5px;
+
+  box-shadow: 0 8px 24px #0a152833;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.sd-emergency-float:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px #0a152844;
+}
+
+.sd-emergency-float svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.sd-emergency-count {
+  min-width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: #ffffff;
+  color: #b3261e;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.sd-emergency-float.is-pulsing {
+  animation: emergency-button-pulse .85s ease-in-out 3;
+}
+
+@keyframes emergency-button-pulse {
+  50% {
+    transform: scale(1.07);
+    box-shadow: 0 0 0 9px #b3261e30, 0 10px 28px #0a152844;
+  }
+}
+
+/* Central Emergency Control modal */
+
+.sd-emergency-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #0a1528a8;
+  backdrop-filter: blur(5px);
+}
+
+.sd-emergency-modal {
+  width: min(700px, 100%);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #12274a;
+  box-shadow: 0 24px 70px #00000040;
+}
+
+.sd-emergency-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px;
+  background: #12274a;
+  color: #ffffff;
+  border-bottom: 4px solid #b3261e;
+}
+
+.sd-emergency-modal-head > div > span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #fbd9ae;
+}
+
+.sd-emergency-modal-head h2 {
+  margin: 8px 0 5px;
+  font-size: 24px;
+}
+
+.sd-emergency-modal-head p {
+  margin: 0;
+  color: #c9d2e3;
+  font-size: 13px;
+}
+
+.sd-emergency-modal-head button {
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.sd-emergency-modal-body {
+  overflow-y: auto;
+  padding: 22px;
+}
+
+.sd-emergency-empty {
+  padding: 35px 12px;
+  text-align: center;
+  color: #596884;
+}
+
+.sd-emergency-case {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid #b3261e;
+  border-radius: 10px;
+}
+
+.sd-emergency-case > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sd-emergency-case > div span {
+  color: #596884;
+  font-size: 12px;
+}
+
+.sd-emergency-case > span {
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sd-emergency-case .is-new {
+  color: #b3261e;
+}
+
+.sd-emergency-case .is-seen {
+  color: #2e8b62;
+}
+
+@media (max-width: 600px) {
+  .sd-emergency-float {
+    top: 12px;
+    right: 12px;
+    padding: 9px 11px;
+    gap: 7px;
+  }
+
+  .sd-emergency-modal-head {
+    padding: 18px;
+  }
+
+  .sd-emergency-modal-body {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-emergency-float.is-pulsing {
+    animation: none;
+  }
+}
+
+
+
+/* =========================================
+   SENTRA — EMERGENCY CONTROL
+   Inspired by existing SOS alert popup
+========================================= */
+
+.sos-control-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #0a152899;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.sos-control-modal {
+  width: min(760px, 100%);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--navy);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px #0a152855;
+  animation: sos-control-enter .22s ease both;
+}
+
+@keyframes sos-control-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* RED EMERGENCY HEADER */
+
+.sos-control-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 26px;
+  background: var(--red);
+  color: var(--white);
+}
+
+.sos-control-brand {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  opacity: .85;
+}
+
+.sos-control-heading h2 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 850;
+}
+
+.sos-control-heading p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  opacity: .88;
+}
+
+.sos-control-head-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.sos-control-live {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 99px;
+  background: var(--white);
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.sos-control-live span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: sos-pulse 1.2s ease-in-out infinite;
+}
+
+.sos-control-close {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ffffff70;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--white);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sos-control-close:hover {
+  background: #ffffff22;
+}
+
+/* ACTIVE CASE SUMMARY */
+
+.sos-control-summary {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px 25px;
+  background: #fff4e5;
+  border-bottom: 1px solid #f1dfc7;
+}
+
+.sos-control-summary-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 10px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.sos-control-summary > div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sos-control-summary strong {
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.sos-control-summary span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.sos-control-count {
+  margin-left: auto;
+  min-width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0 8px;
+  border-radius: 99px;
+  background: var(--red);
+  color: var(--white) !important;
+  font-size: 14px !important;
+  font-weight: 900;
+}
+
+/* CASE LIST */
+
+.sos-control-body {
+  flex: 1;
+  min-height: 150px;
+  overflow-y: auto;
+  padding: 22px 25px;
+  background: #fafbfc;
+}
+
+.sos-control-case {
+  margin-bottom: 14px;
+  overflow: hidden;
+  border: 1px solid #e3e7ed;
+  border-left: 5px solid var(--red);
+  border-radius: 11px;
+  background: var(--white);
+  box-shadow: 0 4px 14px #0a15280b;
+}
+
+.sos-control-case-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.sos-control-case-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.sos-control-status {
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+.sos-control-status.is-new {
+  background: #fbe3e1;
+  color: var(--red);
+}
+
+.sos-control-status.is-acknowledged {
+  background: #fff0d9;
+  color: #9a5700;
+}
+
+.sos-control-case-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 16px;
+}
+
+.sos-control-case-main > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sos-control-case-main strong {
+  font-size: 17px;
+  color: var(--navy);
+}
+
+.sos-control-case-main > div span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.sos-control-alert-mark {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: #fbe3e1;
+  color: var(--red);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.sos-control-case-footer {
+  padding: 10px 16px;
+  background: #f8f9fb;
+  border-top: 1px solid #edf0f4;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sos-control-empty {
+  padding: 45px 15px;
+  text-align: center;
+}
+
+.sos-control-empty-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #e6f4ed;
+  color: var(--green);
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.sos-control-empty strong {
+  display: block;
+  color: var(--navy);
+  font-size: 18px;
+}
+
+.sos-control-empty p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+.sos-control-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 25px;
+  border-top: 1px solid #e5e7eb;
+  background: var(--white);
+}
+
+.sos-control-footer > span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.sos-control-footer button {
+  padding: 9px 15px;
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  background: var(--red);
+  color: var(--white);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sos-control-footer button:hover {
+  filter: brightness(.92);
+}
+
+@media (max-width: 600px) {
+  .sos-control-overlay {
+    padding: 10px;
+  }
+
+  .sos-control-head {
+    padding: 18px;
+  }
+
+  .sos-control-heading h2 {
+    font-size: 21px;
+  }
+
+  .sos-control-live {
+    padding: 5px 8px;
+  }
+
+  .sos-control-summary,
+  .sos-control-body {
+    padding: 15px;
+  }
+
+  .sos-control-footer {
+    padding: 12px 15px;
+  }
+}
+
+
+/* =========================================
+   EMERGENCY CONTROL — CASE WORKSPACE
+========================================= */
+
+.sos-control-workspace {
+  width: min(1050px, 100%);
+}
+
+.sos-control-workspace-body {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  min-height: 350px;
+  max-height: 58vh;
+  overflow: hidden;
+  background: #fafbfc;
+}
+
+.sos-control-list {
+  overflow-y: auto;
+  padding: 18px 14px;
+  background: #f4f6f9;
+  border-right: 1px solid #e3e7ed;
+}
+
+.sos-control-section-title {
+  margin: 0 0 13px 4px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+
+.sos-control-case-select {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 13px;
+  border: 1px solid #e3e7ed;
+  border-left: 4px solid var(--red);
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--navy);
+  text-align: left;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.sos-control-case-select:hover,
+.sos-control-case-select.is-selected {
+  background: #fff4f2;
+  border-color: #e7aaa5;
+}
+
+.sos-control-select-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--red);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .6px;
+}
+
+.sos-control-select-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.sos-control-case-select strong {
+  font-size: 14px;
+}
+
+.sos-control-case-select small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sos-control-details {
+  overflow-y: auto;
+  padding: 22px;
+  background: #ffffff;
+}
+
+.sos-control-detail-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #e9edf2;
+}
+
+.sos-control-detail-heading h3 {
+  margin: 7px 0 4px;
+  color: var(--navy);
+  font-size: 21px;
+}
+
+.sos-control-detail-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sos-control-status-box {
+  margin: 16px 0;
+  padding: 13px 15px;
+  border: 1px solid #f0d3d0;
+  border-left: 4px solid var(--red);
+  border-radius: 8px;
+  background: #fff6f5;
+}
+
+.sos-control-status-box strong {
+  color: var(--red);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.sos-control-status-box p {
+  margin: 6px 0 0;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sos-control-status-box small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+}
+
+.sos-control-section {
+  padding: 17px 0;
+  border-bottom: 1px solid #e9edf2;
+}
+
+.sos-control-section h4 {
+  margin: 0 0 13px;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .8px;
+}
+
+.sos-control-section > p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sos-control-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sos-control-info-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px;
+  border-radius: 8px;
+  background: #f7f8fa;
+  min-width: 0;
+}
+
+.sos-control-info-grid span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.sos-control-info-grid strong {
+  overflow-wrap: anywhere;
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.sos-control-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.sos-control-action-button,
+.sos-control-primary,
+.sos-control-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 9px 13px;
+  border: 1px solid var(--red);
+  border-radius: 7px;
+  background: var(--red);
+  color: #ffffff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sos-control-action-button:hover,
+.sos-control-primary:hover {
+  filter: brightness(.93);
+}
+
+.sos-control-action-button.is-outline,
+.sos-control-secondary {
+  background: #ffffff;
+  color: var(--red);
+}
+
+.sos-control-primary:disabled,
+.sos-control-secondary:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.sos-control-details label {
+  display: block;
+  margin: 13px 0 7px;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.sos-control-details textarea {
+  width: 100%;
+  min-height: 75px;
+  resize: vertical;
+  padding: 11px;
+  border: 1px solid #d9dfe8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.sos-control-details textarea:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px #b3261e16;
+}
+
+.sos-control-safety {
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: #fff4e5;
+  color: #8a5100;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sos-control-safety.is-safe {
+  background: #e8f5ed;
+  color: #236b4a;
+}
+
+.sos-control-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0 0 0 8px;
+  list-style: none;
+}
+
+.sos-control-timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 65px minmax(0, 1fr);
+  gap: 10px;
+  padding: 0 0 16px 14px;
+  border-left: 2px solid #f0c6c2;
+}
+
+.sos-control-timeline li::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: -5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.sos-control-timeline time {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.sos-control-timeline li > div {
+  color: var(--navy);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.sos-control-timeline li strong {
+  font-weight: 750;
+}
+
+.sos-control-timeline li em {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sos-control-muted {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sos-control-detail-empty {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 300px;
+  text-align: center;
+}
+
+.sos-control-detail-empty strong {
+  margin-top: 12px;
+  color: var(--navy);
+}
+
+.sos-control-detail-empty p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .sos-control-workspace-body {
+    grid-template-columns: 1fr;
+    max-height: 62vh;
+    overflow-y: auto;
+  }
+
+  .sos-control-list {
+    max-height: 180px;
+    border-right: 0;
+    border-bottom: 1px solid #e3e7ed;
+  }
+
+  .sos-control-details {
+    overflow: visible;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .sos-control-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sos-control-detail-heading {
+    flex-direction: column;
+  }
+}
+
+
+/* =========================================================
+   SENTRA — CENTRAL EMERGENCY CONTROL
+   Three-step single-modal layout
+========================================================= */
+
+.sos-control-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(9, 18, 34, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.sos-control-workspace {
+  width: min(760px, 100%);
+  max-height: min(90vh, 900px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--white, #fff);
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+}
+
+.sos-control-header {
+  position: relative;
+  flex-shrink: 0;
+  padding: 22px 26px 20px;
+  color: #fff;
+  background: var(--red, #b3261e);
+}
+
+.sos-control-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sos-control-brand-name {
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.sos-control-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.sos-control-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.17);
+  animation: sosLivePulse 1.5s infinite;
+}
+
+@keyframes sosLivePulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.sos-control-header h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.sos-control-header > p {
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+}
+
+.sos-control-header-count {
+  display: inline-flex;
+  margin-top: 15px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 30px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.sos-control-close {
+  position: absolute;
+  top: 17px;
+  right: 20px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  color: #fff;
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sos-control-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.sos-control-content {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 26px;
+}
+
+.sos-control-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.sos-control-section-heading h3,
+.sos-control-section-heading h4 {
+  margin: 0;
+  color: var(--navy, #12274a);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.sos-control-section-heading p {
+  margin: 5px 0 0;
+  color: var(--muted, #596884);
+  font-size: 12px;
+}
+
+.sos-control-live-label {
+  color: var(--red, #b3261e);
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.sos-control-case-list {
+  display: grid;
+  gap: 12px;
+}
+
+.sos-control-case-card {
+  padding: 17px;
+  border: 1px solid #e7e9ed;
+  border-left: 4px solid var(--red, #b3261e);
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sos-control-case-card:hover {
+  border-color: rgba(179, 38, 30, 0.45);
+  box-shadow: 0 5px 18px rgba(25, 35, 55, 0.07);
+}
+
+.sos-control-case-top,
+.sos-control-case-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sos-control-case-top > strong {
+  color: var(--navy, #12274a);
+  font-size: 13px;
+}
+
+.sos-control-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sos-control-status.is-new {
+  color: #a5221c;
+  background: #fff0ee;
+}
+
+.sos-control-status.is-acknowledged {
+  color: #85500b;
+  background: #fff4dc;
+}
+
+.sos-control-case-card h4 {
+  margin: 13px 0 4px;
+  color: var(--navy, #12274a);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.sos-control-case-meta,
+.sos-control-case-location {
+  margin: 0;
+  color: var(--muted, #596884);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sos-control-case-location {
+  margin-top: 8px;
+}
+
+.sos-control-case-location span {
+  color: var(--navy, #12274a);
+  font-weight: 700;
+}
+
+.sos-control-case-bottom {
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #edf0f3;
+}
+
+.sos-control-case-bottom > span {
+  color: var(--muted, #596884);
+  font-size: 11px;
+}
+
+.sos-control-link-button,
+.sos-control-back,
+.sos-control-show-more {
+  padding: 0;
+  border: 0;
+  color: var(--red, #b3261e);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.sos-control-link-button:hover,
+.sos-control-back:hover,
+.sos-control-show-more:hover {
+  text-decoration: underline;
+}
+
+.sos-control-empty {
+  padding: 48px 16px;
+  text-align: center;
+  border: 1px dashed #d8dce2;
+  border-radius: 12px;
+  background: #fafbfc;
+}
+
+.sos-control-empty h3 {
+  margin: 0;
+  color: var(--navy, #12274a);
+  font-size: 16px;
+}
+
+.sos-control-empty p {
+  margin: 7px 0 0;
+  color: var(--muted, #596884);
+  font-size: 12px;
+}
+
+.sos-control-back {
+  margin-bottom: 20px;
+}
+
+.sos-control-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #e9ebef;
+}
+
+.sos-control-detail-eyebrow {
+  color: var(--muted, #596884);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.sos-control-detail-heading h3 {
+  margin: 5px 0 0;
+  color: var(--navy, #12274a);
+  font-size: 23px;
+  font-weight: 850;
+}
+
+.sos-control-section {
+  margin-top: 19px;
+  padding: 17px;
+  border: 1px solid #e9ebef;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.sos-control-section > h4 {
+  margin: 0 0 14px;
+  color: var(--navy, #12274a);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.sos-control-section-heading h4 {
+  margin: 0;
+}
+
+.sos-control-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 15px;
+}
+
+.sos-control-info-grid > div,
+.sos-control-location-box > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.sos-control-info-grid span,
+.sos-control-location-box span {
+  color: var(--muted, #596884);
+  font-size: 11px;
+}
+
+.sos-control-info-grid strong,
+.sos-control-location-box strong {
+  overflow-wrap: anywhere;
+  color: var(--navy, #12274a);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sos-control-location-box {
+  display: grid;
+  gap: 14px;
+}
+
+.sos-control-map-link {
+  width: fit-content;
+  color: var(--red, #b3261e);
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.sos-control-map-link:hover {
+  text-decoration: underline;
+}
+
+.sos-control-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.sos-control-primary,
+.sos-control-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.sos-control-primary {
+  color: #fff;
+  background: var(--red, #b3261e);
+}
+
+.sos-control-primary:hover:not(:disabled) {
+  background: #941d18;
+  transform: translateY(-1px);
+}
+
+.sos-control-secondary {
+  color: var(--navy, #12274a);
+  border-color: #dce0e6;
+  background: #fff;
+}
+
+.sos-control-secondary:hover:not(:disabled) {
+  border-color: var(--red, #b3261e);
+  color: var(--red, #b3261e);
+  background: #fff8f7;
+}
+
+.sos-control-primary:disabled,
+.sos-control-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.sos-control-assignment {
+  display: grid;
+  gap: 9px;
+  margin-top: 15px;
+  padding: 14px;
+  border: 1px dashed #d8dce2;
+  border-radius: 9px;
+  background: #fafbfc;
+}
+
+.sos-control-assignment label,
+.sos-control-note-label {
+  color: var(--navy, #12274a);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.sos-control-assignment input,
+.sos-control-section textarea {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid #dce0e6;
+  border-radius: 8px;
+  outline: none;
+  color: var(--navy, #12274a);
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+}
+
+.sos-control-assignment input:focus,
+.sos-control-section textarea:focus {
+  border-color: var(--red, #b3261e);
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.08);
+}
+
+.sos-control-assignment p,
+.sos-control-help {
+  margin: 0;
+  color: var(--muted, #596884);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.sos-control-timeline {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sos-control-timeline li {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  min-height: 49px;
+}
+
+.sos-control-timeline li:not(:last-child)::before {
+  position: absolute;
+  top: 12px;
+  bottom: -2px;
+  left: 5px;
+  width: 1px;
+  background: #e2c5c2;
+  content: '';
+}
+
+.sos-control-timeline-dot {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 11px;
+  width: 11px;
+  height: 11px;
+  margin-top: 3px;
+  border: 2px solid var(--red, #b3261e);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.sos-control-timeline li > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-bottom: 13px;
+}
+
+.sos-control-timeline strong {
+  color: var(--navy, #12274a);
+  font-size: 12px;
+}
+
+.sos-control-timeline li > div > span {
+  color: var(--muted, #596884);
+  font-size: 10px;
+}
+
+.sos-control-no-events {
+  margin: 0;
+  color: var(--muted, #596884);
+  font-size: 12px;
+}
+
+.sos-control-section textarea {
+  display: block;
+  margin-top: 8px;
+  resize: vertical;
+}
+
+.sos-control-help {
+  margin-top: 10px;
+}
+
+.sos-control-error {
+  margin: 15px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #f0c5c2;
+  border-radius: 8px;
+  color: #a5221c;
+  background: #fff2f0;
+  font-size: 12px;
+}
+
+.sos-control-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 13px 26px;
+  border-top: 1px solid #e9ebef;
+  background: #fafbfc;
+}
+
+.sos-control-footer > span {
+  color: var(--muted, #596884);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.sos-control-footer button {
+  padding: 7px 13px;
+  border: 1px solid #dce0e6;
+  border-radius: 7px;
+  color: var(--navy, #12274a);
+  background: #fff;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.sos-control-footer button:hover {
+  border-color: var(--red, #b3261e);
+  color: var(--red, #b3261e);
+}
+
+@media (max-width: 600px) {
+  .sos-control-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .sos-control-workspace {
+    width: 100%;
+    max-height: 94vh;
+    border-radius: 17px 17px 0 0;
+  }
+
+  .sos-control-header {
+    padding: 19px 18px;
+  }
+
+  .sos-control-header h2 {
+    font-size: 21px;
+  }
+
+  .sos-control-content {
+    padding: 19px 16px;
+  }
+
+  .sos-control-info-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 10px;
+  }
+
+  .sos-control-section {
+    padding: 14px;
+  }
+
+  .sos-control-footer {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .sos-control-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sos-control-case-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* STEP 1 — Full-width active SOS list */
+
+.sos-control-list-view {
+  width: 100%;
+  min-width: 0;
+}
+
+.sos-control-case-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 12px;
+}
+
+.sos-control-case-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.sos-control-case-card h4 {
+  margin-top: 12px;
+}
+
+.sos-control-case-bottom {
+  width: 100%;
+}
+
+.sos-control-link-button {
+  white-space: nowrap;
+}
+
+.sos-control-content {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sos-control-workspace {
+  width: min(900px, 100%);
+}
+
+@media (max-width: 600px) {
+  .sos-control-case-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sos-control-link-button {
+    white-space: normal;
+  }
+}

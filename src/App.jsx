@@ -10,7 +10,7 @@ import {
 } from './api';
 import RoleSelect from './pages/RoleSelect';
 import Auth from './pages/Auth';
-import Admin from './pages/Admin';
+import AdminDashboard from './admin/AdminDashboard';
 import ThemeToggle from './components/ThemeToggle';
 import useTheme from './theme';
 import StudentDashboard from './student/StudentDashboardd.jsx';
@@ -211,71 +211,17 @@ export default function App() {
       </>
     );
   }
-  // Admin navigation remains unchanged.
-  const nav =
-    user.role === 'admin'
-      ? [
-          ['admin', 'Dashboard'],
-          ['track', 'Track'],
-          ['hub', 'Awareness hub'],
-        ]
-      : [
-          ['report', 'Report'],
-          ['mine', 'My reports'],
-          ['track', 'Track'],
-          ['hub', 'Awareness hub'],
-        ];
-
+ 
+  // Admin: open the new Admin Dashboard.
   return (
     <>
-      <header>
-        <span className="logo">Sentra</span>
-
-        <nav aria-label="Main">
-          {nav.map(([k, l]) => (
-            <button
-              key={k}
-              aria-current={view === k ? 'page' : undefined}
-              onClick={() => setView(k)}
-            >
-              {l}
-            </button>
-          ))}
-        </nav>
-
-        <span className="mu">
-          {user.name} ({user.role})
-        </span>
-
-        {toggle}
-
-        <button className="btn alt" onClick={logout}>
-          Sign out
-        </button>
-      </header>
-
-      <main>
-        {view === 'report' && (
-          <Report key={user.id} user={user} onSubmit={submit} />
-        )}
-
-        {view === 'mine' && (
-          <MyReports items={items} user={user} go={setView} />
-        )}
-
-        {view === 'track' && <Track items={items} />}
-
-        {view === 'hub' && <Hub />}
-
-        {view === 'admin' && (
-          <Admin
-            user={user}
-            items={items}
-            onUpdate={update}
-          />
-        )}
-      </main>
-
+      <AdminDashboard
+        user={user}
+        items={items}
+        onUpdate={update}
+        onRefresh={refresh}
+        onSignOut={logout}
+      />
       {toastEl}
     </>
   );

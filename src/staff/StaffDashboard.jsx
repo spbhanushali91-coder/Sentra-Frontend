@@ -1,10 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Icon from './StaffIcons';
 import StaffReport, { staffDraftKey } from './StaffReport';
 import StaffReports from './StaffReports';
 import StaffTrack from './StaffTrack';
 import StaffOverview from './StaffOverview';
 import StaffAwareness from './StaffAwareness';
+import StaffSos from './StaffSos';
+import { loadAssignedSos } from '../api';
+import { connectAlerts } from '../realtime';
+import { armOnNextGesture, audioState, startBuzzer, stopBuzzer } from '../buzzer';
+import '../student/student.css';
+import '../admin/emergency.css';
 import './staff.css';
 
 // Centre of the top bar. "Report incident" is the prominent button on the right, profile is in the avatar menu.
@@ -17,6 +23,7 @@ const NAV = [
 
 // Titles stay under 15 characters (Apple's toolbar guideline).
 const PAGES = {
+  sos: { title: 'Emergency', note: 'Emergency cases assigned to you by the admin.' },
   overview: { title: 'Overview', phase: 5, note: 'Your report counts and recent activity will appear here, from real data.' },
   report: { title: 'Report incident', phase: 2, note: 'Submit an incident, anonymously if you choose, and get a reference ID.' },
   reports: { title: 'My reports', phase: 3, note: 'Search and filter the reports you have submitted.' },
@@ -36,6 +43,63 @@ export default function StaffDashboard({ user, items, onSubmit, onSignOut, theme
   const [reportsInitialStatus, setReportsInitialStatus] = useState('');
   const wrapRef = useRef(null);
   const avatarRef = useRef(null);
+
+  // Emergencies assigned to me: drives the top bar count, the banner and the buzzer.
+  const [sosList, setSosList] = useState([]);
+  const [sound, setSound] = useState(() => audioState());
+  const [notices, setNotices] = useState({}); // follow-ups shown on every page until dismissed
+  const notify = useCallback((key, title, text) => {
+    setNotices((old) => (key in old ? old : { ...old, [key]: { title, text } }));
+  }, []);
+
+  const refreshSos = useCallback(async () => {
+    const r = await loadAssignedSos();
+    if (!r.error) setSosList(r.alerts || []);
+  }, []);
+
+  useEffect(() => {
+    const live = connectAlerts({
+      onStatus: (status) => { if (status === 'online') refreshSos(); },
+      onNew: () => refreshSos(),
+      onCleared: () => refreshSos(),
+      onSos: (sos) => {
+        const reply = sos.problemSolvedResponses?.at(-1);
+        if (['resolved', 'closed_unconfirmed', 'cancelled'].includes(sos.status)) {
+          notify(`closed-${sos.id}`, `Case closed: ${sos.ref}`,
+            sos.status === 'cancelled' ? 'This emergency was cancelled.' : 'Admin has closed this emergency.');
+        } else if (reply) {
+          notify(`reply-${reply.id}`, `Student response: ${sos.ref}`,
+            reply.outcome === 'fully_solved' && !reply.furtherAssistance
+              ? '✓ The student says the problem is solved.'
+              : 'The student still needs help. Please check the case.');
+        }
+        refreshSos();
+      },
+      onSosActive: () => refreshSos(),
+    });
+    refreshSos();
+    window.addEventListener('focus', refreshSos);
+    return () => {
+      live.close();
+      window.removeEventListener('focus', refreshSos);
+    };
+  }, [refreshSos, notify]);
+
+  // Ring while any case is still waiting for my Accept.
+  const waiting = sosList.filter((a) => a.staff?.stage === 'assigned').length;
+
+  useEffect(() => armOnNextGesture(() => setSound('ready')), []);
+
+  useEffect(() => {
+    if (!waiting) return undefined;
+    startBuzzer();
+    // Safety net so the buzzer stops even if a socket event is missed after Accept.
+    const timer = setInterval(refreshSos, 5000);
+    return () => {
+      clearInterval(timer);
+      stopBuzzer();
+    };
+  }, [waiting, sound, refreshSos]);
 
   // The bar gets a stronger shadow and shows the page title once the page scrolls.
   useEffect(() => {
@@ -113,6 +177,18 @@ const go = (key, value = '') => {
           <div className="st-actions">
             <button
               className="st-icon-btn"
+              style={{ width: 'auto', minWidth: 40, padding: '0 10px', borderRadius: 999, fontWeight: 800,
+                background: sosList.length ? '#b42a22' : undefined, color: sosList.length ? '#fff' : '#b42a22' }}
+              aria-label={`Emergency, ${sosList.length} active`}
+              aria-current={page === 'sos' ? 'page' : undefined}
+              onClick={() => go('sos')}
+            >
+              Emergency{sosList.length ? ` ${sosList.length}` : ''}
+              <span className="st-tip" aria-hidden="true">Assigned emergencies</span>
+            </button>
+
+            <button
+              className="st-icon-btn"
               aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
               onClick={onToggleTheme}
             >
@@ -164,6 +240,49 @@ const go = (key, value = '') => {
 
       <main className="st-main">
         <div className="st-page" key={page}>
+          {waiting > 0 && page !== 'sos' && (
+            // Same styling as the admin SOS popup (admin/emergency.css).
+            <div className="sd" style={{ display: 'block', minHeight: 0, background: 'transparent', marginBottom: 16 }}>
+              <div className="ec-modal" style={{ width: '100%', maxHeight: 'none' }}>
+                <div className="ec-head" role="alert">
+                  <span className="ec-brand">SENTRA EMERGENCY</span>
+                  <h2 className="ec-title">
+                    {waiting} {waiting === 1 ? 'emergency needs' : 'emergencies need'} your response
+                  </h2>
+                  {sound === 'locked' && <p className="ec-sub">Click anywhere to turn on the alert sound.</p>}
+                </div>
+                <div className="ec-body">
+                  <div className="ec-actions">
+                    <button type="button" className="ec-btn ec-btn--primary" onClick={() => go('sos')}>
+                      Open emergency
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {Object.entries(notices).filter(([, n]) => n).map(([key, n]) => (
+            <div key={key} className="sd" style={{ display: 'block', minHeight: 0, background: 'transparent', marginBottom: 16 }}>
+              <div className="ec-modal ec-modal--case" style={{ width: '100%', maxHeight: 'none' }}>
+                <div className="ec-body" role="status">
+                  <div className="ec-done">
+                    <div>
+                      <strong>{n.title}</strong>
+                      <span>{n.text}</span>
+                    </div>
+                  </div>
+                  <div className="ec-actions">
+                    <button type="button" className="ec-btn" onClick={() => go('sos')}>Open emergency</button>
+                    <button type="button" className="ec-btn" onClick={() => setNotices((old) => ({ ...old, [key]: null }))}>
+                      Dismiss
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+
           <div className="st-head">
             <h1>{page === 'overview' ? `${greet}, ${first}` : current.title}</h1>
             <p className="st-sub">
@@ -173,7 +292,9 @@ const go = (key, value = '') => {
             </p>
           </div>
 
-                  {page === 'overview' ? (
+                  {page === 'sos' ? (
+  <StaffSos user={user} />
+) : page === 'overview' ? (
   <StaffOverview user={user} items={items} go={go} />
 ) : page === 'report' ? (
   <StaffReport user={user} onSubmit={onSubmit} go={go} />

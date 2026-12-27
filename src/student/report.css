@@ -1,3 +1,4 @@
+
 /* Report incident page. Uses the colours from student.css. */
 .sd-r-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--gap); align-items: start; max-width: 1200px; }
 .sd-r-col { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
@@ -38,3 +39,237 @@
 
 @media (max-width: 1100px) { .sd-r-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .sd-r-two, .sd-r-actions { grid-template-columns: 1fr; } }
+
+/* Urgent help (UrgentHelp.jsx) */
+.sd-uh { --d: 170px; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 14px; text-align: center; }
+.sd-uh-sm { --d: 120px; }
+.sd .sd-uh-lead { color: var(--red); font-weight: 700; }
+.sd-uh-stage { position: relative; display: grid; place-items: center; width: min(100%, calc(var(--d) * 1.5)); aspect-ratio: 1; }
+.sd-uh-ring { position: absolute; left: 50%; top: 50%; aspect-ratio: 1; border: 2px solid var(--red); border-radius: 50%; opacity: var(--o); transform: translate(-50%, -50%); animation: sd-uh-pulse 2.8s ease-in-out infinite; }
+.sd-uh-ring-1 { width: 78%; --o: .5; }
+.sd-uh-ring-2 { width: 89%; --o: .3; animation-delay: .35s; }
+.sd-uh-ring-3 { width: 100%; --o: .16; animation-delay: .7s; }
+.sd .sd-uh-circle { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 66.67%; aspect-ratio: 1; padding: 12px; border-radius: 50%; background: var(--red); color: var(--white); box-shadow: 0 6px 18px #b3261e55; font-size: 15px; font-weight: 800; line-height: 1.2; text-decoration: none; animation: sd-uh-beat 2.8s ease-in-out infinite; }
+.sd .sd-uh-circle:hover { filter: brightness(1.1); }
+.sd-uh-icon { width: 44px; height: 44px; }
+.sd-uh-sm .sd-uh-circle { font-size: 12px; gap: 3px; }
+.sd-uh-sm .sd-uh-icon { width: 30px; height: 30px; }
+.sd .sd-uh-number { font-size: 16px; font-weight: 800; }
+.sd-uh-sm .sd-uh-number { font-size: 14px; }
+.sd-uh-police { width: 100%; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.sd .sd-uh-police .sd-btn { width: 100%; padding: 12px; font-size: 16px; }
+.sd .sd-uh-warn { margin-bottom: 8px; font-weight: 700; }
+.sd-uh-confirm { display: flex; gap: 8px; }
+.sd .sd-uh-confirm .sd-btn { flex: 1; width: auto; padding: 12px 8px; }
+.sd .sd-uh a.sd-btn, .sd .sd-uh-soft a.sd-btn { display: inline-block; text-align: center; text-decoration: none; }
+
+/* Still happening, but safe: calm box, no circle */
+.sd-uh-soft { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 14px; padding: 12px; background: var(--sand); border: 1px solid var(--sand-2); border-radius: 8px; }
+
+@keyframes sd-uh-pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: var(--o); } 50% { transform: translate(-50%, -50%) scale(1.05); opacity: calc(var(--o) * .45); } }
+@keyframes sd-uh-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .sd-uh-ring, .sd .sd-uh-circle { animation: none !important; } }
+
+/* SOS "Alert campus team" (SosPanel.jsx) */
+.sd-sos {
+  width: 100%;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.sd .sd-sos > .sd-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+}
+
+.sd-sos-msg {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sand);
+}
+
+.sd-sos-msg p { margin: 0 0 4px; }
+.sd-sos-msg p:last-child { margin-bottom: 0; }
+
+.sd-sos-bad,
+.sd-sos-warn {
+  border-color: var(--red);
+  background: #b3261e0a;
+}
+
+.sd-sos-bad p:first-child,
+.sd-sos-warn p:last-child {
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* Active SOS cases */
+.sd-sos-cases {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sd-sos-cases > h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.sd-sos-case {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--red);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 3px 12px #12274a0a;
+}
+
+.sd-sos-case > p {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.sd-sos-case > p:first-child {
+  font-size: 14px;
+}
+
+.sd-sos-case > p:first-child strong {
+  color: var(--navy);
+}
+
+.sd-sos-case > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sd-sos-case [role="status"] {
+  padding: 10px;
+  border-radius: 8px;
+  background: #f28c2814;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Form fields */
+.sd .sd-sos-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 8px 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sd .sd-sos-field input,
+.sd .sd-sos-field textarea,
+.sd .sd-sos-field select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--navy);
+  font: 400 14px Inter, system-ui, sans-serif;
+}
+
+.sd .sd-sos-field textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.sd .sd-sos-field input:focus,
+.sd .sd-sos-field textarea:focus,
+.sd .sd-sos-field select:focus {
+  border-color: var(--blue);
+}
+
+/* Checkbox rows */
+.sd .sd-sos-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 10px 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.sd .sd-sos-check input[type="checkbox"] {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: var(--navy);
+}
+
+/* Problem solved response */
+.sd-sos-solved {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f7efe380;
+}
+
+.sd-sos-solved h4 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.sd-sos-solved .sd-muted {
+  margin-top: 4px;
+}
+
+.sd .sd-sos-solved > .sd-btn {
+  width: 100%;
+}
+
+/* Error and action feedback */
+.sd-sos .sd-error {
+  padding: 9px 11px;
+  border: 1px solid #b3261e40;
+  border-radius: 8px;
+  background: #b3261e0a;
+  color: var(--red);
+  overflow-wrap: anywhere;
+}
+
+.sd-sos > .sd-muted {
+  line-height: 1.5;
+}
+
+/* Disabled controls */
+.sd .sd-sos .sd-btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  filter: none;
+}
+
+/* Mobile SOS layout */
+@media (max-width: 600px) {
+  .sd-sos-case { padding: 12px; }
+  .sd .sd-uh-confirm { flex-direction: column; }
+  .sd .sd-uh-confirm .sd-btn { width: 100%; }
+  .sd-sos-solved { padding: 12px; }
+}

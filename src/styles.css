@@ -33,7 +33,7 @@ textarea{min-height:110px;resize:vertical}
 .ok{color:var(--re);font-weight:600}
 .mu{color:var(--mu);font-size:.92rem}
 .b{display:inline-block;padding:.1rem .6rem;border-radius:99px;font-size:.82rem;font-weight:600}
-.b-Pending{background:var(--pe2);color:var(--pe)}.b-InReview{background:var(--ir2);color:var(--ir)}.b-Resolved{background:var(--re2);color:var(--re)}
+.b-High{background:#fee2e2;color:#991b1b}:root[data-theme="dark"] .b-High{background:#4a1519;color:#fca5a5}.hp-note{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
 .ref{font:700 1.6rem ui-monospace,Menlo,monospace;color:var(--ac);word-break:break-all}
 .stat{font:700 2rem "Fraunces",Georgia,serif}
 .tw{overflow-x:auto}

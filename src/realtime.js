@@ -1,14 +1,17 @@
 // REAL-TIME ALERTS (socket client). Talks to the backend's Socket.IO server (same port as the REST API).
 //
-//   const live = connectAlerts({ onStatus, onPending, onNew, onCleared, onAcked, onExpired });
+//   const live = connectAlerts({ onStatus, onPending, onNew, onCleared, onAcked, onSos, onSosActive, onExpired });
 //   live.ack(alertId)   -> Promise<{ ok, already?, message? }>
 //   live.close()        -> disconnect (call it on sign-out)
 //
 // Server -> browser events (see sentra-backend/src/services/realtime.js):
 //   alerts:pending [..]   sent on every (re)connect: the FULL list of alerts not accepted yet
-//   alert:new {..}        a live buzzer (a task for staff, or a "not accepted in time" warning for admins)
+//   alert:new {..}        a live buzzer (a task for staff; a "not accepted in time" warning or an SOS reminder for admins)
 //   alert:cleared {id}    that alert is closed (accepted / retracted); also arrives on the person's other tabs
 //   alert:acked {..}      admins only: a staff member accepted a task
+//   sos:active [..]       admins only, sent on every (re)connect: the FULL list of open SOS alerts
+//   sos:update {..}       an SOS alert changed (seen / student safe / call logged / reminder / closed / cancelled). A student gets the student view
+//                         (no admin name, no coordinates); it arrives on every open tab of that student
 //   auth:expired          the login token ran out
 import { io } from 'socket.io-client';
 
@@ -51,6 +54,8 @@ export function connectAlerts(h = {}) {
   socket.on('alert:new', (a) => { if (a && a.id) call(h.onNew, a); });
   socket.on('alert:cleared', (d) => { if (d && d.id) call(h.onCleared, String(d.id)); });
   socket.on('alert:acked', (d) => { if (d && d.ref) call(h.onAcked, d); });
+  socket.on('sos:update', (d) => { if (d && d.id) call(h.onSos, d); });
+  socket.on('sos:active', (list) => { if (Array.isArray(list)) call(h.onSosActive, list); });
   socket.on('auth:expired', () => {
     closed = true;
     call(h.onStatus, 'expired');
