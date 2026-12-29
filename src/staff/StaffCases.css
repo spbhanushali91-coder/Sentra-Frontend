@@ -1,0 +1,22 @@
+/* Staff "My cases" */
+.sc{display:flex;flex-direction:column;gap:.8rem}
+.sc-card{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:1rem 1.1rem}
+.sc-card h2,.sc-card h3{margin:.4rem 0 .6rem}
+.sc-row{display:flex;flex-direction:column;gap:.2rem;width:100%;text-align:left;cursor:pointer}
+.sc-row:hover{border-color:#f28c38}
+.sc-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.sc-tag{font-size:.78rem;font-weight:700;background:#f28c38;color:#12274a;border-radius:99px;padding:.1rem .65rem;white-space:nowrap}
+.sc-mu{color:var(--mu);font-size:.88rem}
+
+.sc dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.3rem 1rem;margin:0}
+.sc dt{color:var(--mu)}
+.sc dd{margin:0;overflow-wrap:anywhere}
+.sc-desc{white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--bd);padding-top:.7rem;margin-top:.8rem}
+.sc textarea{min-height:0;resize:vertical}
+
+.sc-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.sc-btn{align-self:flex-start;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:.5rem .95rem;cursor:pointer}
+.sc-btn[aria-pressed="true"]{background:#12274a;border-color:#12274a;color:#fff}
+.sc-primary{background:#f28c38;border-color:#f28c38;color:#12274a;font-weight:700}
+.sc-btn:disabled{opacity:.5;cursor:default}
+.sc-error{color:var(--er)}

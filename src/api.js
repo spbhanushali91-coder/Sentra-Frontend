@@ -378,4 +378,34 @@ export async function downloadSosSummary(id, ref = 'sos') {
     return { error: NETWORK_ERROR, status: 0 };
   }
 }
-  
+ 
+// ---- chat (thread: 'reporter' | 'internal') ----
+const chatPath = (ref) => '/api/incidents/' + encodeURIComponent(ref) + '/messages';
+
+export async function loadChats() {
+  const r = await request('/api/incidents/chats');
+  return r.ok ? { chats: r.data.chats } : fail(r, 'Could not load your chats.');
+}
+
+export async function loadChatThread(ref, thread = 'reporter') {
+  const r = await request(chatPath(ref) + '?thread=' + thread);
+  return r.ok ? { chat: r.data.chat, messages: r.data.messages } : fail(r, 'Could not load the messages.');
+}
+
+export async function sendChatMessage(ref, text, thread = 'reporter') {
+  const r = await request(chatPath(ref), { method: 'POST', body: { text, thread } });
+  return r.ok ? { messages: r.data.messages } : fail(r, 'Could not send the message.');
+}
+
+
+
+// ---- admin: user management (GET/PATCH /api/admin/users) ----
+export async function loadUsers() {
+  const r = await request('/api/admin/users');
+  return r.ok ? { users: r.data.users } : fail(r, 'Could not load users.');
+}
+// action: 'approve' | 'disable' | 'enable'
+export async function updateUser(id, action) {
+  const r = await request('/api/admin/users/' + encodeURIComponent(id), { method: 'PATCH', body: { action } });
+  return r.ok ? { user: r.data.user } : fail(r, 'Could not update the user.');
+}

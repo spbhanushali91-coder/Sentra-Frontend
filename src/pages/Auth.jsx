@@ -150,8 +150,10 @@ export default function Auth({ role, onBack, onAuth }) {
           confirm: '',
         }));
         setEr({});
-        setMsg('Account created. Sign in to continue.');
-      } else {
+        setMsg(role === 'staff'
+          ? 'Account created. Please wait for admin approval before signing in.'
+          : 'Account created. Sign in to continue.');
+        } else {
         const r = await signIn({
           email: f.email.trim(),
           password: f.password,

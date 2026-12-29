@@ -3,10 +3,12 @@ import Icon from './StaffIcons';
 import StaffReport, { staffDraftKey } from './StaffReport';
 import StaffReports from './StaffReports';
 import StaffTrack from './StaffTrack';
+import AdminMessages from '../admin/AdminMessages';
+import StaffCases from './StaffCases';
 import StaffOverview from './StaffOverview';
 import StaffAwareness from './StaffAwareness';
 import StaffSos from './StaffSos';
-import { loadAssignedSos } from '../api';
+import { loadAssignedSos, loadChats  } from '../api';
 import { connectAlerts } from '../realtime';
 import { armOnNextGesture, audioState, startBuzzer, stopBuzzer } from '../buzzer';
 import '../student/student.css';
@@ -23,9 +25,11 @@ const NAV = [
 
 // Titles stay under 15 characters (Apple's toolbar guideline).
 const PAGES = {
+  messages: { title: 'Messages', note: 'Chats for your assigned cases and your own reports.' },  
   sos: { title: 'Emergency', note: 'Emergency cases assigned to you by the admin.' },
   overview: { title: 'Overview', phase: 5, note: 'Your report counts and recent activity will appear here, from real data.' },
   report: { title: 'Report incident', phase: 2, note: 'Submit an incident, anonymously if you choose, and get a reference ID.' },
+  cases: { title: 'My cases', note: 'Reports the admin assigned to you.' }, 
   reports: { title: 'My reports', phase: 3, note: 'Search and filter the reports you have submitted.' },
   track: { title: 'Track report', phase: 4, note: 'Follow a report by its reference ID: Pending, In Review or Resolved.' },
   awareness: { title: 'Awareness hub', phase: 6, note: 'Campus policies, helplines and safety tips.' },
@@ -43,6 +47,18 @@ export default function StaffDashboard({ user, items, onSubmit, onSignOut, theme
   const [reportsInitialStatus, setReportsInitialStatus] = useState('');
   const wrapRef = useRef(null);
   const avatarRef = useRef(null);
+    const [unread, setUnread] = useState(0);
+  const [chatRef, setChatRef] = useState('');    
+  const refreshUnread = useCallback(async () => {
+    const r = await loadChats();
+    if (!r.error) setUnread(r.chats.reduce((n, c) => n + c.unread.reporter + c.unread.internal, 0));
+  }, []);
+
+  useEffect(() => {
+    refreshUnread();
+    const live = connectAlerts({ onChat: refreshUnread, onStatus: (s) => { if (s === 'online') refreshUnread(); } });
+    return () => live.close();
+  }, [page, refreshUnread]);
 
   // Emergencies assigned to me: drives the top bar count, the banner and the buzzer.
   const [sosList, setSosList] = useState([]);
@@ -132,6 +148,7 @@ export default function StaffDashboard({ user, items, onSubmit, onSignOut, theme
   // go('track', 'SEN-2026-000001') opens Track with that reference ID already looked up.
 const go = (key, value = '') => {
   setPage(key);
+  setChatRef(key === 'messages' ? value : '');  
   setTrackRef(key === 'track' ? value : '');
   setReportsInitialStatus(key === 'reports' ? value : '');
   setMenuOpen(false);
@@ -175,6 +192,22 @@ const go = (key, value = '') => {
           </nav>
 
           <div className="st-actions">
+            <button
+              className="st-icon-btn"
+              style={{ width: 'auto', padding: '0 10px', borderRadius: 999, fontWeight: 700 }}
+              aria-current={page === 'cases' ? 'page' : undefined}
+              onClick={() => go('cases')}
+            >
+              My cases
+            </button>            
+            <button
+              className="st-icon-btn"
+              style={{ width: 'auto', padding: '0 10px', borderRadius: 999, fontWeight: 700 }}
+              aria-current={page === 'messages' ? 'page' : undefined}
+              onClick={() => go('messages')}
+            >
+              Messages{unread ? ` ${unread}` : ''}
+            </button>            
             <button
               className="st-icon-btn"
               style={{ width: 'auto', minWidth: 40, padding: '0 10px', borderRadius: 999, fontWeight: 800,
@@ -292,8 +325,12 @@ const go = (key, value = '') => {
             </p>
           </div>
 
-                  {page === 'sos' ? (
-  <StaffSos user={user} />
+{page === 'cases' ? (
+  <StaffCases onOpenChat={(id) => go('messages', id)} />
+) : page === 'messages' ? (
+  <AdminMessages key={chatRef} openId={chatRef} staffView />
+) : page === 'sos' ? (  <AdminMessages staffView />
+) : page === 'sos' ? (  <StaffSos user={user} />
 ) : page === 'overview' ? (
   <StaffOverview user={user} items={items} go={go} />
 ) : page === 'report' ? (
