@@ -415,6 +415,12 @@ export async function sendFeedback(id, satisfied, comment) {
   return r.ok ? { incident: normalize(r.data.incident) } : fail(r, 'Could not send your feedback.');
 }
 
+export async function escalateReport(id) {
+  const r = await request('/api/incidents/' + encodeURIComponent(id) + '/escalate', { method: 'POST' });
+  return r.ok ? { message: r.data.message } : fail(r, 'Could not send to admin.');
+}
+
+
 export async function reopenIncident(id) {
   const r = await request('/api/incidents/' + encodeURIComponent(id) + '/reopen', { method: 'POST' });
   return r.ok ? { incident: normalize(r.data.incident) } : fail(r, 'Could not reopen this report.');
