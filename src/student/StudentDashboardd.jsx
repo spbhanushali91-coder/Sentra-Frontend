@@ -9,8 +9,37 @@ import NotificationBell from './NotificationBell';
 import useStudentAlerts from './useStudentAlerts';
 import FeedbackBox from '../components/FeedbackBox';
 import './student.css';
-import { loadChats } from '../api';
+import { loadChats, escalateReport  } from '../api';
 import { connectAlerts } from '../realtime';
+
+function EscalateButton({ report }) {
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState('');
+  const [error, setError] = useState('');
+
+  const age = Date.now() - Date.parse(report.submittedAt);
+  if (report.status === 'Resolved' || !(age >= 7 * 24 * 60 * 60 * 1000)) return null;
+
+  const send = async () => {
+    setBusy(true);
+    setError('');
+    const r = await escalateReport(report.id);
+    setBusy(false);
+    if (r.error) setError(r.error);
+    else setNote(r.message);
+  };
+
+  return (
+    <div style={{ marginTop: 14 }}>
+      {note ? <p role="status">{note}</p> : (
+        <button type="button" className="sd-btn sd-btn-accent" disabled={busy} onClick={send}>
+          {busy ? 'Sending…' : 'Send to admin'}
+        </button>
+      )}
+      {error && <p className="sd-error" role="alert">{error}</p>}
+    </div>
+  );
+}
 const STATS = [
   ['Pending', 'Pending', 'Waiting for admin review', ''],
   ['In Review', 'In review', 'Being looked into', ' is-review'],
@@ -194,6 +223,7 @@ export default function StudentDashboard({ user, items, onSubmit, onSignOut, onR
               <p>{v}</p>
             </div>
           ))}
+          <EscalateButton key={'esc-' + open.id} report={open} />          
           <FeedbackBox key={open.id} report={open} onSent={(u) => { setOpen(u); onRefresh?.(); }} />          
         </Modal>
       )}
