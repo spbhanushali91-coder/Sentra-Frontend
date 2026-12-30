@@ -4,6 +4,7 @@ import Modal from '../student/Modal'; // the same detail popup the student porta
 import Icon from './StaffIcons';
 import '../student/student.css';
 import './staffReports.css';
+import FeedbackBox from '../components/FeedbackBox';
 
 const FILTERS = [['', 'All'], ['Pending', 'Pending'], ['In Review', 'In review'], ['Resolved', 'Resolved']];
 const STEPS = [['Pending', 'Pending'], ['In Review', 'In review'], ['Resolved', 'Resolved']];
@@ -24,7 +25,7 @@ function Steps({ status }) {
   );
 }
 
-export default function StaffReports({ user, items, go, initialStatus = '' }) {
+export default function StaffReports({ user, items, go, initialStatus = '' ,  onRefresh}) {
   const [q, setQ] = useState('');
   const [status, setStatus] = useState(initialStatus);
   const [cat, setCat] = useState('');
@@ -201,6 +202,7 @@ export default function StaffReports({ user, items, go, initialStatus = '' }) {
                 <p>None</p>
               )}
             </div>
+            <FeedbackBox key={rep.id} report={rep} onSent={() => onRefresh?.()} />            
           </Modal>
         </div>
       )}

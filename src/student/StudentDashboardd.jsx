@@ -4,16 +4,19 @@ import ReportIncident, { draftKey } from './ReportIncident';
 import MyReports from './MyReportss';
 import TrackReport from './TrackReport';
 import AwarenessHub from './AwarenessHub';
+import AdminMessages from '../admin/AdminMessages';
 import NotificationBell from './NotificationBell';
 import useStudentAlerts from './useStudentAlerts';
+import FeedbackBox from '../components/FeedbackBox';
 import './student.css';
-
+import { loadChats } from '../api';
+import { connectAlerts } from '../realtime';
 const STATS = [
   ['Pending', 'Pending', 'Waiting for admin review', ''],
   ['In Review', 'In review', 'Being looked into', ' is-review'],
   ['Resolved', 'Resolved', 'Outcome available to read', ' is-resolved'],
 ];
-const NAV = ['Overview', 'Report incident', 'My reports', 'Track report', 'Awareness hub'];
+const NAV = ['Overview', 'Report incident', 'My reports', 'Track report', 'Awareness hub', 'Messages'];
 
 function Steps({ status }) {
   const at = STATS.findIndex(([s]) => s === status);
@@ -37,7 +40,7 @@ export default function StudentDashboard({ user, items, onSubmit, onSignOut, onR
   // "Report received" alerts only add to the bell badge: the student has just seen the submit confirmation.
   const al = useStudentAlerts({
     onLive: (a) => {
-      if (a.type !== 'report_status') return;
+      if (a.type !== 'report_status' && a.type !== 'report_message') return;
       if (onRefresh) onRefresh();
       setToast(a);
       clearTimeout(toastTimer.current);
@@ -46,11 +49,25 @@ export default function StudentDashboard({ user, items, onSubmit, onSignOut, onR
   });
   useEffect(() => () => clearTimeout(toastTimer.current), []);
 
+  const [chatRef, setChatRef] = useState('');
+
+
+    const [chatUnread, setChatUnread] = useState(0);
+  useEffect(() => {
+    const refresh = async () => {
+      const r = await loadChats();
+      if (!r.error) setChatUnread(r.chats.reduce((n, c) => n + c.unread.reporter, 0));
+    };
+    refresh();
+    const live = connectAlerts({ onChat: refresh, onStatus: (s) => { if (s === 'online') refresh(); } });
+    return () => live.close();
+  }, [page]);
   const mine = items.filter((i) => i.reporter === user.id).reverse(); // newest first
   const shown = filter ? mine.filter((i) => i.status === filter) : mine.slice(0, 3);
   const hour = new Date().getHours();
   const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   const go = (i) => {
+    setChatRef('');
     setPage(i);
     window.scrollTo(0, 0);
   };
@@ -58,10 +75,16 @@ export default function StudentDashboard({ user, items, onSubmit, onSignOut, onR
     setJump(ref);
     go(3);
   };
+  const openAlert = (ref, type) => {
+    if (type !== 'report_message') return openReport(ref);
+    setChatRef(ref);
+    setPage(5);
+    window.scrollTo(0, 0);
+  };
   const viewToast = () => {
     clearTimeout(toastTimer.current);
     al.markRead(toast.id);
-    openReport(toast.ref);
+    openReport(toast.ref, toast.type);
     setToast(null);
   };
   const signOut = () => {
@@ -74,7 +97,7 @@ export default function StudentDashboard({ user, items, onSubmit, onSignOut, onR
       <nav className="sd-side" aria-label="Student">
         <div className="sd-logo">SENTRA</div>
         {NAV.map((n, i) => (
-          <button key={n} className="sd-link" aria-current={page === i ? 'page' : undefined} onClick={() => go(i)}>{n}</button>
+          <button key={n} className="sd-link" aria-current={page === i ? 'page' : undefined} onClick={() => go(i)}>{n}{n === 'Messages' && chatUnread > 0 ? ` (${chatUnread})` : ''}</button>
         ))}
         <NotificationBell
           alerts={al.alerts}
@@ -84,7 +107,7 @@ export default function StudentDashboard({ user, items, onSubmit, onSignOut, onR
           live={al.live}
           onRead={al.markRead}
           onReadAll={al.markAllRead}
-          onOpenReport={openReport}
+          onOpenReport={openAlert}
           onRetry={al.reload}
         />
         <div className="sd-user">
@@ -102,6 +125,8 @@ export default function StudentDashboard({ user, items, onSubmit, onSignOut, onR
 
         {page === 4 && <AwarenessHub />}
 
+        {page === 5 && <AdminMessages key={chatRef} openId={chatRef} staffView onOpenReport={openReport} />}
+        
         {page === 0 && (
         <>
         <div className="sd-top">
@@ -169,6 +194,7 @@ export default function StudentDashboard({ user, items, onSubmit, onSignOut, onR
               <p>{v}</p>
             </div>
           ))}
+          <FeedbackBox key={open.id} report={open} onSent={(u) => { setOpen(u); onRefresh?.(); }} />          
         </Modal>
       )}
 

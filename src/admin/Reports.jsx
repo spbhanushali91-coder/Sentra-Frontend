@@ -1,13 +1,14 @@
 
 import { useEffect, useMemo, useState } from 'react';
-import { CATS, STATUSES, loadStaffList, assignIncident } from '../api';
+import { CATS, STATUSES, loadStaffList, assignIncident, updateIncident, downloadAttachment, reopenIncident, exportReports } from '../api';
+import StickyNotes from '../components/StickyNotes';
 
-export default function Reports({ items, onRefresh }) {
+export default function Reports({ items, onRefresh, initialId  }) {
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
   const [category, setCategory] = useState('');
   const [priority, setPriority] = useState('');
-  const [selected, setSelected] = useState(null);
+  const [selected, setSelected] = useState(initialId || null);
   const [staff, setStaff] = useState([]);
   const [staffError, setStaffError] = useState('');
   const [staffLoading, setStaffLoading] = useState(true);
@@ -44,7 +45,81 @@ export default function Reports({ items, onRefresh }) {
     });
   }, [items, search, status, category, priority]);
 
+  const [exporting, setExporting] = useState('');
+  const [exportError, setExportError] = useState('');
+
+  const doExport = async (format) => {
+    setExporting(format);
+    setExportError('');
+    const r = await exportReports(format, reports.map((x) => x.id));
+    if (r.error) setExportError(r.error);
+    setExporting('');
+  };
+
   const current = items.find((r) => r.id === selected);
+
+  const [draft, setDraft] = useState({}); // only the fields the admin has changed
+  const [saving, setSaving] = useState(false);
+  const [reviewMsg, setReviewMsg] = useState('');
+  const [reviewErr, setReviewErr] = useState('');
+
+  useEffect(() => {
+    setDraft({});
+    setReviewMsg('');
+    setReviewErr('');
+  }, [selected]);
+
+  const edit = (patch) => {
+    setDraft((d) => ({ ...d, ...patch }));
+    setReviewMsg('');
+    setReviewErr('');
+  };
+
+  const saveReview = async () => {
+    const patch = {};
+    if (draft.status && draft.status !== current.status) patch.status = draft.status;
+    if (draft.category && draft.category !== current.category) patch.category = draft.category;
+    if (draft.outcome !== undefined && draft.outcome.trim() !== (current.outcome || '')) {
+      patch.outcome = draft.outcome.trim();
+    }
+    if (!Object.keys(patch).length) return setReviewErr('Nothing to update.');
+    if (patch.status === 'Resolved' && !(patch.outcome ?? current.outcome)) {
+      return setReviewErr('Write the outcome before resolving the report.');
+    }
+
+    setSaving(true);
+    setReviewErr('');
+    const r = await updateIncident(current.id, patch);
+    if (r.error) {
+      setReviewErr(r.error);
+    } else {
+      await onRefresh();
+      setDraft({});
+      setReviewMsg('Changes saved.');
+    }
+    setSaving(false);
+  };
+
+  const openEvidence = async () => {
+    setReviewErr('');
+    const r = await downloadAttachment(current.id, current.file);
+    if (r?.error) setReviewErr(r.error);
+  };
+
+  const reopen = async () => {
+    setSaving(true);
+    setReviewMsg('');
+    setReviewErr('');
+    const r = await reopenIncident(current.id);
+    if (r.error) {
+      setReviewErr(r.error);
+    } else {
+      await onRefresh();
+      setDraft({});
+      setReviewMsg('Report reopened.');
+    }
+    setSaving(false);
+  };
 
   const assign = async (staffId) => {
     if (!current || !staffId || assigning) return;
@@ -131,6 +206,16 @@ export default function Reports({ items, onRefresh }) {
         <p className="sd-muted">
           Showing {reports.length} of {items.length} reports
         </p>
+
+        <p>
+          {['csv', 'pdf'].map((f) => (
+            <button key={f} type="button" className="sd-btn sd-btn-outline sd-small" style={{ marginRight: 8 }}
+              disabled={!!exporting || !reports.length} onClick={() => doExport(f)}>
+              {exporting === f ? 'Preparing…' : 'Export ' + f.toUpperCase()}
+            </button>
+          ))}
+        </p>
+        {exportError && <p className="sd-error" role="alert">{exportError}</p>}
       </section>
 
       <section className="sd-box">
@@ -221,12 +306,82 @@ export default function Reports({ items, onRefresh }) {
           <p><strong>Assigned staff:</strong> {current.assignee || 'Not assigned'}</p>
 
           {current.outcome && (
-            <p><strong>Staff outcome:</strong> {current.outcome}</p>
+            <p><strong>Outcome:</strong> {current.outcome}</p>
+          )}
+
+          {current.feedback && (
+            <p>
+              <strong>Reporter feedback:</strong>{' '}
+              {current.feedback.satisfied ? 'Satisfied' : `Not resolved: ${current.feedback.comment}`}
+            </p>
+          )}
+
+          {current.reopenRequested && (
+            <p>
+              <button type="button" className="sd-btn sd-btn-accent" disabled={saving} onClick={reopen}>
+                Reopen report
+              </button>
+            </p>
           )}
 
           {current.file && (
-            <p><strong>Evidence attachment:</strong> {current.file}</p>
+            <p>
+              <strong>Evidence attachment:</strong> {current.file}{' '}
+              <button type="button" className="sd-btn sd-btn-outline sd-small" onClick={openEvidence}>
+                Download
+              </button>
+            </p>
           )}
+
+          <StickyNotes key={[current.id, current.status, current.category, current.assignedTo].join()} refId={current.id} />
+
+          <div className="sd-divider" />
+
+          <h3>Review and update</h3>
+
+          <div className="sd-ad-filters">
+            <label>
+              Status
+              <select
+                value={draft.status ?? current.status}
+                disabled={saving}
+                onChange={(e) => edit({ status: e.target.value })}
+              >
+                {STATUSES.map((s) => <option key={s}>{s}</option>)}
+              </select>
+            </label>
+
+            <label>
+              Category
+              <select
+                value={draft.category ?? current.category}
+                disabled={saving}
+                onChange={(e) => edit({ category: e.target.value })}
+              >
+                {CATS.map((c) => <option key={c}>{c}</option>)}
+              </select>
+            </label>
+          </div>
+
+          {(draft.status ?? current.status) === 'Resolved' && (
+            <label>
+              Outcome (the reporter may see this)
+              <textarea
+                rows="3"
+                value={draft.outcome ?? current.outcome ?? ''}
+                disabled={saving}
+                onChange={(e) => edit({ outcome: e.target.value })}
+              />
+            </label>
+          )}
+
+          <p>
+            <button type="button" className="sd-btn sd-btn-accent" disabled={saving} onClick={saveReview}>
+              {saving ? 'Saving…' : 'Save changes'}
+            </button>
+          </p>
+          {reviewMsg && <p role="status">{reviewMsg}</p>}
+          {reviewErr && <p className="sd-error" role="alert">{reviewErr}</p>}
 
           <div className="sd-divider" />
 

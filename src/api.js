@@ -378,4 +378,86 @@ export async function downloadSosSummary(id, ref = 'sos') {
     return { error: NETWORK_ERROR, status: 0 };
   }
 }
-  
+ 
+// ---- chat (thread: 'reporter' | 'internal') ----
+const chatPath = (ref) => '/api/incidents/' + encodeURIComponent(ref) + '/messages';
+
+export async function loadChats() {
+  const r = await request('/api/incidents/chats');
+  return r.ok ? { chats: r.data.chats } : fail(r, 'Could not load your chats.');
+}
+
+export async function loadChatThread(ref, thread = 'reporter') {
+  const r = await request(chatPath(ref) + '?thread=' + thread);
+  return r.ok ? { chat: r.data.chat, messages: r.data.messages } : fail(r, 'Could not load the messages.');
+}
+
+export async function sendChatMessage(ref, text, thread = 'reporter') {
+  const r = await request(chatPath(ref), { method: 'POST', body: { text, thread } });
+  return r.ok ? { messages: r.data.messages } : fail(r, 'Could not send the message.');
+}
+
+
+
+// ---- admin: user management (GET/PATCH /api/admin/users) ----
+export async function loadUsers() {
+  const r = await request('/api/admin/users');
+  return r.ok ? { users: r.data.users } : fail(r, 'Could not load users.');
+}
+// action: 'approve' | 'disable' | 'enable'
+export async function updateUser(id, action) {
+  const r = await request('/api/admin/users/' + encodeURIComponent(id), { method: 'PATCH', body: { action } });
+  return r.ok ? { user: r.data.user } : fail(r, 'Could not update the user.');
+}
+
+export async function sendFeedback(id, satisfied, comment) {
+  const r = await request('/api/incidents/' + encodeURIComponent(id) + '/feedback', { method: 'POST', body: { satisfied, comment } });
+  return r.ok ? { incident: normalize(r.data.incident) } : fail(r, 'Could not send your feedback.');
+}
+
+export async function reopenIncident(id) {
+  const r = await request('/api/incidents/' + encodeURIComponent(id) + '/reopen', { method: 'POST' });
+  return r.ok ? { incident: normalize(r.data.incident) } : fail(r, 'Could not reopen this report.');
+}
+
+// ---- internal notes (admin + assigned staff) ----
+export async function loadNotes(ref) {
+  const r = await request('/api/incidents/' + encodeURIComponent(ref) + '/notes');
+  return r.ok ? { notes: r.data.notes, history: r.data.history } : fail(r, 'Could not load the notes.');
+}
+
+export async function addNote(ref, text) {
+  const r = await request('/api/incidents/' + encodeURIComponent(ref) + '/notes', { method: 'POST', body: { text } });
+  return r.ok ? { note: r.data.note } : fail(r, 'Could not save the note.');
+}
+
+export async function deleteNote(ref, id) {
+  const r = await request('/api/incidents/' + encodeURIComponent(ref) + '/notes/' + id, { method: 'DELETE' });
+  return r.ok ? { ok: true } : fail(r, 'Could not remove the note.');
+}
+
+
+// ---- report export (admin) ----
+export async function exportReports(format, ids) {
+  try {
+    const res = await fetch(BASE + '/api/admin/reports/export', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + getToken() },
+      body: JSON.stringify({ format, ids }),
+    });
+    if (res.status === 401) onUnauthorized();
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      return { error: data.message || 'Could not export the reports.' };
+    }
+    const url = URL.createObjectURL(await res.blob());
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'sentra-reports.' + format;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return { ok: true };
+  } catch {
+    return { error: NETWORK_ERROR };
+  }
+}

@@ -11,7 +11,7 @@ import { acceptAlert, loadMyAlerts, markAllAlertsRead } from '../api';
 //   const { alerts, unread, loading, error, live, markRead, markAllRead, reload } = useStudentAlerts({ onLive });
 //   onLive(alert) runs ONCE for each alert that arrives live (not for the inbox or for the list re-sent after a reconnect).
 //   markRead(id) / markAllRead() update the screen first, then tell the server; if the server refuses they are undone.
-const STUDENT_TYPES = ['report_received', 'report_status'];
+const STUDENT_TYPES = ['report_received', 'report_status', 'report_message'];
 const KEEP = 50;
 
 const isStudentAlert = (a) => !!a && !!a.id && STUDENT_TYPES.includes(a.type);

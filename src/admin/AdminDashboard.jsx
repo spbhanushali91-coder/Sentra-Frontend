@@ -2,7 +2,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Overview from './Overview';
 import Reports from './Reports';
+import AdminMessages from './AdminMessages';
 import SosPopup from './SosPopup';
+import Users from './Users';
 import useAdminAlerts from './useAdminAlerts';
 import EmergencyControlModal from './EmergencyControlModal';
 
@@ -18,7 +20,7 @@ import '../student/myreport.css';
 import '../student/report.css';
 import './admin.css';
 
-const NAV = ['Overview', 'Reports'];
+const NAV = ['Overview', 'Reports', 'Messages' ,'Users'];
 
 function getAudioStatus() {
   const status = audioState();
@@ -150,8 +152,18 @@ useEffect(() => {
     return () => clearInterval(t);
   }, [onRefresh]);
 
+  const [reportRef, setReportRef] = useState('');
+
   const go = (i) => {
+    setReportRef('');
     setPage(i);
+    window.scrollTo(0, 0);
+  };
+
+  // "View report" button inside a chat
+  const openReport = (ref) => {
+    setReportRef(ref);
+    setPage(1);
     window.scrollTo(0, 0);
   };
 
@@ -270,8 +282,13 @@ useEffect(() => {
           <Reports
             items={items}
             onRefresh={onRefresh}
+            initialId={reportRef}
           />
         )}
+
+        {page === 2 && <AdminMessages onOpenReport={openReport} />}
+
+        {page === 3 && <Users />}        
       </div>
 
       {showEmergencyControl && (

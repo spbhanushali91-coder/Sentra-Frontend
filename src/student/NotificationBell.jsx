@@ -45,8 +45,8 @@ export default function NotificationBell({ alerts, unread, loading, error, live,
   const pick = (a) => {
     if (onRead) onRead(a.id);
     setOpen(false);
-    if (onOpenReport) onOpenReport(a.ref);
-  };
+    if (onOpenReport) onOpenReport(a.ref, a.type);
+    };
 
   return (
     <div className="sd-bell" ref={wrap}>
