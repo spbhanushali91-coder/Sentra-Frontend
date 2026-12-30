@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
-import { CATS, STATUSES, loadStaffList, assignIncident, updateIncident, downloadAttachment } from '../api';
+import { CATS, STATUSES, loadStaffList, assignIncident, updateIncident, downloadAttachment, reopenIncident, exportReports } from '../api';
+import StickyNotes from '../components/StickyNotes';
 
 export default function Reports({ items, onRefresh, initialId  }) {
   const [search, setSearch] = useState('');
@@ -43,6 +44,17 @@ export default function Reports({ items, onRefresh, initialId  }) {
       return matchesSearch && matchesStatus && matchesCategory && matchesPriority;
     });
   }, [items, search, status, category, priority]);
+
+  const [exporting, setExporting] = useState('');
+  const [exportError, setExportError] = useState('');
+
+  const doExport = async (format) => {
+    setExporting(format);
+    setExportError('');
+    const r = await exportReports(format, reports.map((x) => x.id));
+    if (r.error) setExportError(r.error);
+    setExporting('');
+  };
 
   const current = items.find((r) => r.id === selected);
 
@@ -92,6 +104,21 @@ export default function Reports({ items, onRefresh, initialId  }) {
     setReviewErr('');
     const r = await downloadAttachment(current.id, current.file);
     if (r?.error) setReviewErr(r.error);
+  };
+
+  const reopen = async () => {
+    setSaving(true);
+    setReviewMsg('');
+    setReviewErr('');
+    const r = await reopenIncident(current.id);
+    if (r.error) {
+      setReviewErr(r.error);
+    } else {
+      await onRefresh();
+      setDraft({});
+      setReviewMsg('Report reopened.');
+    }
+    setSaving(false);
   };
 
   const assign = async (staffId) => {
@@ -179,6 +206,16 @@ export default function Reports({ items, onRefresh, initialId  }) {
         <p className="sd-muted">
           Showing {reports.length} of {items.length} reports
         </p>
+
+        <p>
+          {['csv', 'pdf'].map((f) => (
+            <button key={f} type="button" className="sd-btn sd-btn-outline sd-small" style={{ marginRight: 8 }}
+              disabled={!!exporting || !reports.length} onClick={() => doExport(f)}>
+              {exporting === f ? 'Preparing…' : 'Export ' + f.toUpperCase()}
+            </button>
+          ))}
+        </p>
+        {exportError && <p className="sd-error" role="alert">{exportError}</p>}
       </section>
 
       <section className="sd-box">
@@ -272,6 +309,21 @@ export default function Reports({ items, onRefresh, initialId  }) {
             <p><strong>Outcome:</strong> {current.outcome}</p>
           )}
 
+          {current.feedback && (
+            <p>
+              <strong>Reporter feedback:</strong>{' '}
+              {current.feedback.satisfied ? 'Satisfied' : `Not resolved: ${current.feedback.comment}`}
+            </p>
+          )}
+
+          {current.reopenRequested && (
+            <p>
+              <button type="button" className="sd-btn sd-btn-accent" disabled={saving} onClick={reopen}>
+                Reopen report
+              </button>
+            </p>
+          )}
+
           {current.file && (
             <p>
               <strong>Evidence attachment:</strong> {current.file}{' '}
@@ -280,6 +332,8 @@ export default function Reports({ items, onRefresh, initialId  }) {
               </button>
             </p>
           )}
+
+          <StickyNotes key={[current.id, current.status, current.category, current.assignedTo].join()} refId={current.id} />
 
           <div className="sd-divider" />
 

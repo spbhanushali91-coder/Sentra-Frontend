@@ -58,6 +58,7 @@ export function connectAlerts(h = {}) {
   socket.on('sos:active', (list) => { if (Array.isArray(list)) call(h.onSosActive, list); });
   socket.on('chat:message', (d) => { if (d && d.referenceId) call(h.onChat, d); });
   socket.on('users:changed', () => window.dispatchEvent(new Event('sentra:users')));
+    socket.on('note:new', (d) => { if (d && d.referenceId) window.dispatchEvent(new CustomEvent('sentra:note', { detail: d })); });
   socket.on('auth:expired', () => {
     closed = true;
     call(h.onStatus, 'expired');

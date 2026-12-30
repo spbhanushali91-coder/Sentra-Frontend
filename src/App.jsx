@@ -204,6 +204,7 @@ export default function App() {
           items= {items}
           onSubmit={submit}
           onSignOut={logout}
+          onRefresh={refresh}          
           theme={theme}
           onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
         />

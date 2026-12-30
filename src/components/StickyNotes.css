@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Kalam&display=swap');
+
+.sn{display:flex;flex-direction:column;gap:14px;width:100%;max-width:340px;min-width:0;padding-left:12px;box-sizing:border-box}
+.sn *{box-sizing:border-box}
+.sn-note,.sn-old{position:relative;background:#fde9bd;color:#12274a;font-family:Kalam,cursive;box-shadow:0 10px 24px #0002;overflow-wrap:anywhere}
+.sn-note{border-radius:18px;padding:22px 22px 16px 30px;transform:rotate(-1.5deg);animation:sn-zoom .6s cubic-bezier(.2,1.4,.4,1) both}
+.sn-note::before{content:'';position:absolute;left:-12px;top:28px;bottom:28px;width:30px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='60'%3E%3Cpath d='M28 17H11a6 6 0 0 0 0 12h9' fill='none' stroke='%23c99b55' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-y}
+.sn-note h4{margin:0 0 8px;font-size:15px;color:#b4540a}
+.sn-note .sn-text{margin:0;min-height:128px;font-size:19px;line-height:32px;white-space:pre-wrap;
+  background:repeating-linear-gradient(transparent 0 31px,#d9bd85 31px 32px);background-attachment:local}
+.sn-note small,.sn-old small{display:block;text-align:right;margin-top:8px;font-size:13px}
+.sn-old{border-radius:12px;padding:10px 14px}
+.sn-old p{margin:0;white-space:pre-wrap;font-size:16px}
+.sn-form{display:flex;flex-direction:column;gap:8px}
+.sn-form textarea{width:100%;min-height:0;resize:vertical;border:1px dashed #c99b55;border-radius:12px;padding:10px 12px;
+  background:#fff7e3;color:#12274a;font:17px Kalam,cursive}
+.sn-form button{align-self:flex-start;border:0;border-radius:99px;padding:8px 18px;background:#f28c28;color:#12274a;font-weight:700;cursor:pointer}
+.sn-form button:disabled{opacity:.5;cursor:default}
+.sn-form span,.sn-log{font-size:13px;opacity:.8}
+.sn-log ul{padding-left:18px;line-height:1.7}
+.sn-error{margin:0;color:#b3261e}
+.sn-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes sn-zoom{from{transform:scale(.15) rotate(-12deg);opacity:0}to{transform:rotate(-1.5deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.sn-note{animation:none}}
+/* Staff pages force their own font on every <p> and <h4>; keep the handwriting inside notes. */
+.sn .sn-note h4,.sn .sn-note p,.sn .sn-old p{font-family:Kalam,cursive}
+.sn .sn-old p{padding-right:24px}
+.sn .sn-x{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:#0001;color:#12274a;font-size:18px;line-height:1;cursor:pointer}
+.sn .sn-x:hover{background:#b3261e;color:#fff}
+.sn .sn-more{align-self:center;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer}

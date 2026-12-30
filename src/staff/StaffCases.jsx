@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { loadMyTasks, updateTask, downloadAttachment } from '../api';
 import { connectAlerts } from '../realtime';
 import './StaffCases.css';
+import StickyNotes from '../components/StickyNotes';
 
 const FILTERS = ['All', 'Pending', 'In Review', 'Resolved'];
 
@@ -65,6 +66,8 @@ export default function StaffCases({ onOpenChat }) {
     return (
       <div className="sc">
         <button type="button" className="sc-btn" onClick={() => { setOpenId(''); setError(''); }}>← All cases</button>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.4rem', alignItems: 'flex-start' }}>
+        <div className="sc" style={{ flex: '1 1 420px', minWidth: 0 }}>
         <section className="sc-card">
           <div className="sc-top">
             <strong>{task.id}</strong>
@@ -105,6 +108,11 @@ export default function StaffCases({ onOpenChat }) {
           {note && <p role="status">{note}</p>}
           {error && <p className="sc-error" role="alert">{error}</p>}
         </section>
+        </div>
+        <div style={{ flex: '0 1 340px', position: 'sticky', top: 90, maxHeight: 'calc(100vh - 110px)', overflowY: 'auto', padding: '6px 4px' }}>
+          <StickyNotes key={task.id} refId={task.id} />
+        </div>
+        </div>
       </div>
     );
   }

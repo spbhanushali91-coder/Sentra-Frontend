@@ -39,7 +39,7 @@ const PAGES = {
 const initials = (name = '') =>
   name.trim().split(/\s+/).slice(0, 2).map((w) => (w[0] || '').toUpperCase()).join('') || 'S';
 
-export default function StaffDashboard({ user, items, onSubmit, onSignOut, theme, onToggleTheme }) {
+export default function StaffDashboard({ user, items, onSubmit, onSignOut, onRefresh, theme, onToggleTheme }) {
   const [page, setPage] = useState('overview');
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -341,6 +341,7 @@ const go = (key, value = '') => {
     items={items}
     go={go}
     initialStatus={reportsInitialStatus}
+    onRefresh={onRefresh}
   />
 ) : page === 'track' ? (
   <StaffTrack user={user} items={items} initialRef={trackRef} />
